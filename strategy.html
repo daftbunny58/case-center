@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Navarro v. Gomez — Strategy & Evidence</title>
+<style>
+  :root{
+    --paper:#f4f1e9; --card:#fbfaf6; --ink:#1e1b16; --ink2:#4a453c; --faint:#8a8377;
+    --rule:#d8d2c4; --rule2:#cfc8b6; --oxblood:#7c2d2d; --oxblood-tint:#f0e2df;
+    --red:#a8271d; --red-bg:#f6e2df; --amber:#8a5a06; --amber-bg:#f6ecd6;
+    --green:#2f6a41; --green-bg:#e2eee2; --slate:#3f5566; --slate-bg:#e4ebef;
+    --grey:#615c52; --grey-bg:#e9e5db;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:26px 20px 80px}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;margin:0}
+  .tnum{font-variant-numeric:tabular-nums}
+  header{border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:16px}
+  .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--oxblood);font-weight:700}
+  h1{font-size:29px;line-height:1.08;margin:6px 0 4px;text-wrap:balance}
+  .sub{color:var(--ink2);font-size:14px}
+  .asof{margin-top:9px;font-size:12px;color:var(--faint)}
+
+  .guard{margin:0 0 16px;border:1px solid #e2c9c5;border-left:4px solid var(--oxblood);border-radius:4px;padding:11px 15px;background:var(--oxblood-tint)}
+  .guard .lbl{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--oxblood);font-weight:700}
+  .guard p{margin:4px 0 0;font-size:13px;color:var(--ink2)}
+
+  .tabs{display:flex;gap:6px;position:sticky;top:0;background:var(--paper);z-index:10;padding:10px 0;border-bottom:1px solid var(--rule);margin-bottom:22px}
+  .tab{font-family:Georgia,serif;font-size:16px;font-weight:600;padding:9px 20px;border-radius:7px 7px 0 0;border:1px solid transparent;background:transparent;color:var(--ink2);cursor:pointer}
+  .tab:hover{color:var(--ink)}
+  .tab[aria-selected="true"]{background:var(--card);border-color:var(--rule);border-bottom-color:var(--card);color:var(--ink)}
+  .tab .cn{font-size:11px;color:var(--faint);font-family:-apple-system,sans-serif;font-weight:500}
+  .panel[hidden]{display:none}
+
+  h2.sec{font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:var(--oxblood);font-weight:700;font-family:-apple-system,sans-serif;
+    margin:30px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--rule2)}
+  h2.sec:first-of-type{margin-top:6px}
+
+  .theory{background:var(--ink);color:#f3ede1;border-radius:8px;padding:18px 20px;font-size:15.5px;line-height:1.55}
+  .theory .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#c9a9a5;font-weight:700;display:block;margin-bottom:6px}
+  .theory em{color:#e8c9a0;font-style:normal;font-weight:600}
+
+  .rail{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:4px 16px}
+  .stage{display:flex;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule)}
+  .stage:last-child{border-bottom:0}
+  .stage .date{font-variant-numeric:tabular-nums;font-weight:700;min-width:112px;font-size:13.5px;color:var(--oxblood)}
+  .stage .st-b{flex:1}
+  .stage .st-t{font-weight:600;font-size:14px} .stage .st-n{font-size:12.5px;color:var(--ink2);margin-top:2px}
+
+  ul.clean{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px}
+  ul.clean li{font-size:13.5px;line-height:1.5;padding-left:16px;position:relative;color:var(--ink2)}
+  ul.clean li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--faint)}
+  ul.clean li b{color:var(--ink)}
+  .src{color:var(--faint);font-size:11.5px;font-style:italic}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .col-card{border:1px solid var(--rule);border-radius:8px;padding:16px 18px;background:var(--card)}
+  .col-card.good{border-top:3px solid var(--green)} .col-card.bad{border-top:3px solid var(--red)}
+  .col-card h3{font-size:14px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .col-card.good h3{color:var(--green)} .col-card.bad h3{color:var(--red)}
+
+  .tscroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);font-weight:700;padding:9px 10px 6px;border-bottom:1px solid var(--rule)}
+  td{padding:10px;border-bottom:1px solid var(--rule);font-size:13px;vertical-align:top;color:var(--ink2)}
+  tr:last-child td{border-bottom:0}
+  td.it{font-weight:600;color:var(--ink);min-width:150px}
+  .chip{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:4px;white-space:nowrap}
+  .c-have{background:var(--green-bg);color:var(--green)}
+  .c-need{background:var(--amber-bg);color:var(--amber)}
+  .c-sub{background:var(--slate-bg);color:var(--slate)}
+  .c-seal{background:var(--red-bg);color:var(--red)}
+  .c-draft{background:var(--grey-bg);color:var(--grey)}
+
+  /* impeachment */
+  .imp td.topic{font-weight:600;color:var(--ink);white-space:nowrap}
+  .imp .said{color:var(--oxblood)} .imp .real{color:var(--green)}
+
+  /* moves */
+  .move{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--rule)}
+  .move:last-child{border-bottom:0}
+  .move .mchip{min-width:96px}
+  .move .m-b{flex:1;font-size:13.5px} .move .m-b .m-t{font-weight:600;color:var(--ink)}
+  .m-filed{background:var(--green-bg);color:var(--green)} .m-draft{background:var(--amber-bg);color:var(--amber)}
+  .m-held{background:var(--grey-bg);color:var(--grey)} .m-watch{background:var(--slate-bg);color:var(--slate)}
+
+  ol.dec{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px}
+  ol.dec li{font-size:13.5px;color:var(--ink2)} ol.dec li b{color:var(--ink)}
+
+  footer{margin-top:32px;font-size:11.5px;color:var(--faint);line-height:1.6;border-top:1px solid var(--rule);padding-top:14px}
+  @media(max-width:760px){.cols{grid-template-columns:1fr}td.it{min-width:0}h1{font-size:23px}.stage .date,.move .mchip{min-width:0}}
+</style>
+<div style="max-width:1100px;margin:12px auto 0;padding:10px 16px;font:600 13px -apple-system,sans-serif;background:#ebe6da;border:1px solid #d8d2c4;border-radius:8px">
+Pages: <a href="index.html" style="color:#7c2d2d">Command Center</a> &nbsp;&middot;&nbsp; <a href="war-plan.html" style="color:#7c2d2d">Paternity War Plan</a> &nbsp;&middot;&nbsp; <a href="strategy.html" style="color:#7c2d2d">Strategy &amp; Evidence</a> &nbsp;&middot;&nbsp; <a href="de14.html" style="color:#7c2d2d">D.E. 14 Battle Plan</a></div>
+
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Strategy &amp; evidence &middot; confidential work product</div>
+    <h1>Navarro v. Gomez — Case Strategy</h1>
+    <div class="sub">George Navarro v. Ruth Gomez &middot; Judge Rowe, 15th Cir., Palm Beach &middot; Paternity 8804 + DV2 1523</div>
+    <div class="asof tnum">Built 2026-07-05 from vault research memos, hearing-prep packets, contradiction index, evidence notes. Living document — regenerate as the cases move.</div>
+  </header>
+
+  <div class="guard">
+    <div class="lbl">Standing guardrail</div>
+    <p>DV2 writ of prohibition pending at the 4th DCA (4D2026-1879). Ask Judge Rowe for <strong>nothing on the merits</strong> in either case while the writ pends — that gates every affirmative move below. Re-pin every deposition page:line and OFW timestamp against the certified transcript / native export before reading it aloud. Not legal advice.</p>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-panel="pat">Paternity <span class="cn">8804 · Father</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="dv2">DV2 injunction <span class="cn">1523 · Respondent</span></button>
+  </div>
+
+  <!-- ================= PATERNITY ================= -->
+  <div class="panel" id="pat">
+    <div class="theory"><span class="k">Case theory</span>
+      George is Matteo's established primary caregiver; the case is to <em>formalize the status quo</em> — primary/majority timesharing and sole (or ultimate) decision-making to George, with Ruth on a <em>supervised, objective step-up</em> back toward expanded (not equal) time. Spine: knock out the March 2024 pre-suit agreement so Ruth's 50/50 + $3,500 asks lose their anchor, making this an initial best-interest call on the § 61.13(3) factors — several of which cut against Ruth on her own sworn words.</div>
+
+    <h2 class="sec">Next battles</h2>
+    <div class="rail">
+      <div class="stage"><div class="date">Nov 16 2026</div><div class="st-b"><div class="st-t">Temporary Relief hearing — D.E. 14 (1:30pm, 30 min)</div><div class="st-n">"The big one." Temp timesharing + temp child support get SET. Meet ~11/6; file stipulation of disputed issues ~11/11. No amended pleadings without leave.</div></div></div>
+      <div class="stage"><div class="date">Jan 26 2027</div><div class="st-b"><div class="st-t">Pretrial stipulation due</div><div class="st-n">George's affirmative duty as Petitioner to prepare, get executed, and file.</div></div></div>
+      <div class="stage"><div class="date">Feb 23-24 2027</div><div class="st-b"><div class="st-t">Trial / final hearing (2 days)</div><div class="st-n">Discovery complete ~2/13; trial-prep disclosures ~1/9.</div></div></div>
+    </div>
+
+    <h2 class="sec">📋 How to file your Financial Affidavit + Mandatory Disclosure</h2>
+    <div class="guard" style="background:var(--green-bg);border-color:#b6ccb6;border-left-color:var(--green)">
+      <div class="lbl" style="color:var(--green)">Your live clean-hands task — Rule 12.285</div>
+      <p>Parenting cert ✅ done. The Financial Affidavit + Certificate of Compliance are what's left. In a support case this <strong>cannot be waived</strong>, and yours is overdue — being late doesn't excuse it, so cure now. Rule 12.285 does <strong>not</strong> apply to the DV2 injunction — this is a Paternity-only requirement.</p>
+    </div>
+
+    <h3 style="font-family:Georgia,serif;font-size:15px;margin:16px 0 8px">Step 1 — Pick the right form</h3>
+    <div class="tscroll"><table>
+      <thead><tr><th>Your individual gross annual income</th><th>Form to file</th></tr></thead>
+      <tbody>
+        <tr><td class="it">$50,000 or more</td><td><b>Form 12.902(c)</b> — Family Law Financial Affidavit (long form). <span class="src">This is almost certainly you.</span></td></tr>
+        <tr><td class="it">Under $50,000</td><td><b>Form 12.902(b)</b> — Financial Affidavit (short form)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 style="font-family:Georgia,serif;font-size:15px;margin:20px 0 8px">Step 2 — Fill, swear, file, serve</h3>
+    <div class="rail" style="padding:4px 16px">
+      <div class="move"><span class="chip mchip m-filed">SWEAR</span><div class="m-b">Complete every section, then <span class="m-t">sign it under oath before a notary</span>. An un-notarized affidavit is invalid.</div></div>
+      <div class="move"><span class="chip mchip m-filed">FILE</span><div class="m-b"><span class="m-t">File the affidavit WITH the court</span> (e-file via the FL Courts E-Filing Portal, myflcourtaccess.com). The financial affidavit AND the child-support guidelines worksheet (Form 12.902(e)) are the two things that DO get filed.</div></div>
+      <div class="move"><span class="chip mchip m-filed">SERVE</span><div class="m-b"><span class="m-t">Serve a copy on the other side</span> (Vacciana) — e-service through the portal.</div></div>
+      <div class="move"><span class="chip mchip m-watch">DELIVER, DON'T FILE</span><div class="m-b">The backup documents below get <span class="m-t">delivered to the other side, NOT filed</span> in the court file (no court order = don't file them). Only the affidavit + worksheet go in the court file.</div></div>
+      <div class="move"><span class="chip mchip m-filed">CERTIFY</span><div class="m-b"><span class="m-t">File the Certificate of Compliance (Form 12.932)</span> — swear the disclosure is complete and certify the date you served the affidavit + documents.</div></div>
+    </div>
+
+    <h3 style="font-family:Georgia,serif;font-size:15px;margin:20px 0 8px">Step 3 — The mandatory-disclosure documents to produce</h3>
+    <p style="font-size:12.5px;color:var(--faint);margin:-2px 0 10px">Deliver these to Vacciana (deadline is 45 days after service of the initial pleading — long past, so send with the affidavit now). <b>The checklist printed on Form 12.932 is the authoritative list — match it exactly; timeframes below are the standard set, confirm against your copy of the form.</b></p>
+    <ul class="clean">
+      <li><b>Tax returns</b> — last 2 years (federal, all schedules)</li>
+      <li><b>W-2s, 1099s, K-1s</b> — last 2 years</li>
+      <li><b>Pay stubs / proof of earned income</b> — last 3 months</li>
+      <li><b>Bank, checking &amp; savings statements</b> — last 3 months</li>
+      <li><b>Credit card &amp; charge account statements</b> — last 3 months</li>
+      <li><b>Loan applications &amp; financial statements</b> — last 12 months (prepared for any purpose)</li>
+      <li><b>Retirement, IRA, brokerage &amp; investment statements</b> — most recent</li>
+      <li><b>Deeds</b> — for all real property you own; plus any promissory notes/leases</li>
+    </ul>
+
+    <p class="src" style="margin-top:14px">Sources (verified 2026-07-05): Fla. Fam. L. R. P. 12.285 (mandatory disclosure) &middot; Form 12.902(b)/(c) (financial affidavit) &middot; Form 12.902(e) (guidelines worksheet) &middot; Form 12.932 (certificate of compliance), flcourts.gov / floridabar.org. Match the current form language before filing.</p>
+
+    <h2 class="sec">⚔ Attacking Ruth's incomplete financial affidavit</h2>
+    <div class="guard" style="background:var(--red-bg);border-color:#e0b3ad;border-left-color:var(--red)">
+      <div class="lbl" style="color:var(--red)">The opening — her own sworn document is her problem</div>
+      <p>Her 12/8/25 Financial Affidavit is sworn but left <strong>Cash, Stocks, and Retirement blank</strong> while her own certified bank records show $13–18k/mo in deposits and a business account. She also <strong>admitted at depo (4/17, 31:8-21) she "selectively included and excluded facts"</strong> in her affidavit. An incomplete affidavit is non-compliant with Rule 12.285 (non-waivable in a support case) — and a court should not set $3,500 in support on financials the movant herself didn't complete truthfully.</p>
+    </div>
+
+    <h3 style="font-family:Georgia,serif;font-size:15px;margin:16px 0 8px">The proof — what she swore vs. what the records show</h3>
+    <div class="tscroll"><table class="imp">
+      <thead><tr><th>Her sworn affidavit (12/8)</th><th>Her own records</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td class="said">Cash / stocks / retirement — BLANK</td><td class="real">TD Bank ×3 accounts + Chase "Lioness Group" business account; Midland Life ×2 policies</td><td>certified subpoena returns (round 1)</td></tr>
+        <tr><td class="said">sworn income $7,384/mo</td><td class="real">$13–18k/mo deposits one cycle; luxury retail (Bloomingdale's, Nordstrom)</td><td>TD Bank ×5283 statements</td></tr>
+        <tr><td class="said">"no money" — $800/wk visitation "unaffordable"</td><td class="real">$18,285 deposits in a single 30-day cycle</td><td>Depo 52:18 vs. TD ×5283</td></tr>
+        <tr><td class="said">a complete, truthful affidavit</td><td class="real">"selectively included and excluded facts"</td><td>Depo 4/17 31:8-21</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 style="font-family:Georgia,serif;font-size:15px;margin:20px 0 8px">The play — laddered, safe → sharp</h3>
+    <div class="rail" style="padding:4px 16px">
+      <div class="move"><span class="chip mchip m-draft">STEP 1</span><div class="m-b"><span class="m-t">Meet-and-confer letter</span> — demand an amended, complete Financial Affidavit plus the Rule 12.285 documents she withheld (bank, business/Lioness, investment, credit statements). Good-faith conferral (15th Cir. A.O. 3.202) is your predicate for the motion. Give a short deadline.</div></div>
+      <div class="move"><span class="chip mchip m-def" style="background:var(--green-bg);color:var(--green)">STEP 2</span><div class="m-b"><span class="m-t">Motion to compel a complete/amended Financial Affidavit + mandatory disclosure</span> (Rule 12.285). The affidavit is mandatory and non-waivable; blanks = noncompliance. Ask the court to order the amended affidavit + the specific omitted documents, on a deadline before Nov 16. <span class="src">Discovery/compliance relief — defensive, low waiver risk, but it does ask Rowe to act; coordinate with the writ posture.</span></div></div>
+      <div class="move"><span class="chip mchip m-held">STEP 3</span><div class="m-b"><span class="m-t">Round-2 asset subpoenas</span> (BofA, Truist, Fidelity, Citi, WF Advisors) — independently prove the concealed accounts so you're not relying on her to disclose. Already drafted/held.</div></div>
+      <div class="move"><span class="chip mchip m-must" style="background:var(--amber-bg);color:var(--amber)">STEP 4 — AT THE HEARING</span><div class="m-b"><span class="m-t">Three asks tied to the incomplete affidavit:</span> (a) <b>don't credit her $3,500</b> — she can't prove need on financials she left blank; (b) <b>impute income under §61.30(2)(b)</b> from the undisclosed accounts/business + her ARNP earning capacity; (c) invite the court to <b>draw an adverse inference</b> from the omissions + her curation admission. Impeach live: blank affidavit next to her own bank records.</div></div>
+      <div class="move"><span class="chip mchip m-held">STEP 5 — RESERVED</span><div class="m-b"><span class="m-t">§57.105 sanctions for the false verified affidavit</span> — 21-day safe harbor, separately served. Accountability track; route through fl-perjury-false-statements + fl-sanctions first. Do not fire without authorization.</div></div>
+    </div>
+
+    <p class="src" style="margin-top:14px"><b>Guardrails.</b> Frame it as <b>incomplete + self-contradicted</b>, not "fraud." Do NOT call the six-figure Lioness/Chase throughput her personal wealth — it's gross business pass-through. Do NOT claim she "hid a $215,980 condo" — the Pembroke Pines condo is a Lady Bird deed. Perjury stays flagged, not concluded — in-case impeachment/compel first, sanctions later. Verify every rule/case cite through the three-engine pipeline before anything is filed; run the fact-source ledger.</p>
+
+    <h2 class="sec">💰 Your counter-claim — tuition credit + retroactive support</h2>
+    <div class="guard" style="background:var(--green-bg);border-color:#b6ccb6;border-left-color:var(--green)">
+      <div class="lbl" style="color:var(--green)">This doesn't just defend — it flips her motion</div>
+      <p>The child has lived with you full time under a court order since <strong>May 14, 2025</strong> (100% timesharing after her May 10 arrest). She now demands $3,500/mo — while her own financial affidavit reports <strong>$0 toward the child's expenses</strong> and the school-tuition line is left <strong>blank</strong>. On these facts she is not the parent who is owed support; you have a pled claim for <strong>retroactive support from her</strong>, and your tuition payments get <strong>credited</strong> in that math.</p>
+    </div>
+
+    <div class="flag" style="background:var(--amber-bg);border:1px solid #e0cfa0;border-left:4px solid var(--amber);border-radius:4px;padding:10px 14px;margin-bottom:14px;font-size:12.5px;color:#5c4a12">
+      <b>Two documentation gaps to close before this is filed:</b> (1) the <b>$4,500/mo tuition figure is NOT in the case file</b> — no tuition dollar amount appears anywhere; pull the American Heritage invoice/contract to source it. (2) The <b>residence-start date is May 14, 2025</b> (your verified date; Ruth concedes May 11) — <b>May 10 is the arrest, not a residence date</b>. Use May 14.
+    </div>
+
+    <div class="tscroll"><table>
+      <thead><tr><th>The money picture</th><th>Value</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td class="it">Private-school tuition you've paid (American Heritage)</td><td>~$4,500/mo × ~14 mo ≈ <b>~$63,000</b> <span class="src">illustrative only</span></td><td><span class="chip c-need">GET INVOICE</span> figure not in the file</td></tr>
+        <tr><td class="it">Other child costs (housing, food, medical, activities)</td><td>carried by George</td><td><span class="chip c-need">ITEMIZE</span> from records</td></tr>
+        <tr><td class="it">Ruth's reported contribution to child expenses</td><td><b>$0</b> — child-expense block + tuition line left blank</td><td><span class="chip c-have">HER AFFIDAVIT</span> 12/8/25, lines 36-58</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 style="font-family:Georgia,serif;font-size:15px;margin:20px 0 8px">The timeline (verified from the record)</h3>
+    <div class="rail">
+      <div class="stage" style="padding:9px 0"><div class="date" style="min-width:120px">May 10, 2025</div><div class="st-b"><div class="st-t">Ruth arrested — domestic battery (crim 50-2025-MM-004153)</div><div class="st-n">The trigger, not the residence date. <b>SYG later granted (immunity, not innocence) — do NOT plead it as a finding George was the aggressor.</b></div></div></div>
+      <div class="stage" style="padding:9px 0"><div class="date" style="min-width:120px">May 14, 2025</div><div class="st-b"><div class="st-t">100% timesharing to George; Ruth no time-sharing</div><div class="st-n">Your verified date; Ruth concedes May 11. This is the clean full-time-residence anchor.</div></div></div>
+      <div class="stage" style="padding:9px 0"><div class="date" style="min-width:120px">Jun 17, 2025</div><div class="st-b"><div class="st-t">Modified to supervised visitation — 9 hrs/week at Toby Center</div><div class="st-n">⚠ One of your motions says 8 hrs — pin the June 17 order before quoting a number.</div></div></div>
+      <div class="stage" style="padding:9px 0"><div class="date" style="min-width:120px">Jul 3–Sep 28</div><div class="st-b"><div class="st-t">14 professional supervised visits (Cohen / Toby Center)</div><div class="st-n">⚠ The Cohen reports are favorable to Ruth on quality — use them ONLY for attendance/utilization, not misconduct.</div></div></div>
+      <div class="stage" style="padding:9px 0"><div class="date" style="min-width:120px">Oct 21, 2025</div><div class="st-b"><div class="st-t">DV1 denied + paternity adjudicated; NO timesharing order entered</div><div class="st-n">Paternity petition filed same day (# 234171351) — already prays for support + credit.</div></div></div>
+    </div>
+
+    <h3 style="font-family:Georgia,serif;font-size:15px;margin:20px 0 8px">The second hit — she doesn't use the time she has</h3>
+    <div class="guard" style="background:var(--slate-bg);border-color:#b9c6cf;border-left-color:var(--slate)">
+      <div class="lbl" style="color:var(--slate)">Underutilization + the "no money" pretext</div>
+      <p>Ruth was <b>designated ~9 hours/week</b> of supervised visitation (June 17 order) and, by your verified account, exercised only <b>~4 hours</b> — blaming lack of money. Her own bank records contradict "no money." Two arguments: (1) <b>§61.13(3) — a parent who won't use the time she has can't credibly demand 50/50</b>; (2) the "no money" excuse is a <b>choice, not a constraint</b>, which also guts her $3,500 need claim. <span class="src">Frame on attendance only — the Cohen visit reports are otherwise favorable to her.</span></p>
+    </div>
+
+    <h3 style="font-family:Georgia,serif;font-size:15px;margin:20px 0 8px">The legal hooks (verified 2026-07-05)</h3>
+    <ul class="clean">
+      <li><b>What's actually pled ≠ retroactive.</b> Your Oct 21, 2025 petition (# 234171351) prays for §61.30 support + "a credit for all child support payments made <b>throughout these proceedings</b>" (¶10, WHEREFORE(c)) — that's a credit for what <b>you</b> paid <b>after filing</b>, NOT retroactive support from Ruth for the pre-filing period. <b>To claim retroactive support back to May 2025 you must amend the petition to expressly request §61.30(17) retroactive child support.</b></li>
+      <li><b>Retroactive child support FROM Ruth — §61.30(17).</b> The court has discretion to award support retroactive to when the parents stopped residing together, up to <b>24 months before the petition</b>. May 14, 2025 is well inside the cap — no look-back problem.</li>
+      <li><b>Your tuition payments get credited — §61.30(17)(b).</b> The court must consider "all actual payments made by a parent to&hellip; <b>third parties for the benefit of the child</b>" during the retroactive period. Payments to the school count directly.</li>
+      <li><b>No support order exists yet</b> — $3,500 is only her demand, $650 was your guidelines position. So frame this as <b>establishing</b> support retroactive to May 2025, not as arrears she "failed to pay."</li>
+      <li><b>Tuition going forward.</b> The court can order her to contribute; her luxury spending rebuts "I can't afford it." <span class="src">Verify the tuition-contribution authority through the three-engine pipeline before filing.</span></li>
+    </ul>
+
+    <h3 style="font-family:Georgia,serif;font-size:15px;margin:20px 0 8px">Evidence to lock down</h3>
+    <div class="rail" style="padding:4px 16px">
+      <div class="move"><span class="chip mchip m-need">GET INVOICE</span><div class="m-b"><span class="m-t">American Heritage tuition invoice / enrollment contract</span> — this sources the $4,500 figure (not in the file) + your payment records showing each payment. The load-bearing exhibit.</div></div>
+      <div class="move"><span class="chip mchip m-need">PIN THE ORDER</span><div class="m-b"><span class="m-t">The June 17, 2025 supervised-visitation order</span> — confirm 8 vs. 9 hours before you plead a number; it anchors the underutilization argument.</div></div>
+      <div class="move"><span class="chip mchip m-need">BUILD</span><div class="m-b"><span class="m-t">Payment ledger</span> — month-by-month tuition + child costs from May 14, 2025, running total. One-page exhibit.</div></div>
+      <div class="move"><span class="chip mchip m-have" style="background:var(--green-bg);color:var(--green)">TIE TO AFFIDAVIT</span><div class="m-b"><span class="m-t">Her $0 contribution</span> — tie it to the blank child-expense block on her 12/8 affidavit, not a bare "not a dime." Acknowledge she bore her own supervised-visit costs (avoids the overstatement).</div></div>
+    </div>
+
+    <p class="src" style="margin-top:14px"><b>Guardrails.</b> Retroactive support is <b>discretionary</b>, not automatic — plead it, prove the payments. Every number needs a record (fact-source ledger). Don't plead the SYG dismissal as a finding on fault — it's immunity, and George isn't a party. Don't say "no contact / total absence" — she had court-ordered supervised visits. Reconcile the 8-vs-9-hour figure. Source: Fla. Stat. §61.30(17),(17)(b) (verified 7/5/26); petition # 234171351 ¶10; her financial affidavit 12/8/25; June 17, 2025 order.</p>
+
+    <h2 class="sec">What Ruth is asking for</h2>
+    <ul class="clean">
+      <li><b>D.E. 14 — Temporary relief:</b> 50/50 (2/2/5/5), $3,500/mo child support, Talking Parents app, mutual random drug testing + psych eval, all costs on George. Anchored to the signed <b>March 6, 2024 pre-filing agreement</b> (2/2/5/5, $3,500/mo, ¶15 $2,500/day penalty).</li>
+      <li><b>D.E. 66 — Drug testing of Father</b> (filed 6/22): produce all prior tox + submit to urine + hair, George's cost, plus her attorney fees.</li>
+      <li><b>D.E. 63 — Restrict travel</b> (amended 6/12): bar removing child from FL, court-pre-approve all travel, <b>surrender the child's passport</b> (§ 61.13001 / § 61.45).</li>
+      <li><b>Move parenting time to the grandmother's home</b> — pushed via 6/30–7/1 OFW + a 7/1 notarized grandmother-hardship affidavit.</li>
+      <li><b>Sworn counter-petition (11/6/25):</b> 100% timesharing + SOLE parental responsibility to Mother — more extreme than her own D.E. 14.</li>
+    </ul>
+
+    <h2 class="sec">Strengths vs. risks</h2>
+    <div class="cols">
+      <div class="col-card good"><h3>◆ Our strengths</h3>
+        <ul class="clean">
+          <li><b>Established custodial environment</b> — George primary caregiver; Matteo A-average at American Heritage. §61.13(3)(d),(h).</li>
+          <li><b>Co-equal guardian</b> — §744.301(1) (eff. 7/1/23), no maternal primary-care preference. <i>McClam</i> (4th DCA 2023).</li>
+          <li><b>Clean-test readiness</b> — George can pass urine + hair any day → makes the drug lever safe and lets him embrace mutual testing.</li>
+          <li><b>$3,500 never adjudicated</b> — no hearing, no financial affidavits, no §61.30 guidelines. Williams emails show it was contested ($650 vs. higher).</li>
+          <li><b>Ruth's marijuana denial is objectively false</b> (see impeachment).</li>
+          <li><b>Financial nondisclosure proven</b> — certified subpoena returns vs. her blank 12/8 affidavit.</li>
+          <li><b>Grandmother-home demand collides with her own sworn trauma testimony</b> — clean §61.20 driver.</li>
+          <li><b>Her side already conceded abstention</b> — Williams 11/3: client "will agree not to use until court order."</li>
+          <li><b>Delgado DV1 finding</b> — Ruth the aggressor, neither in fear, both denied (Tr. 210-213).</li>
+          <li><b>Travel motion moot</b> — Atlanta trip already happened, child returned; passport demand nonsensical for a domestic trip.</li>
+        </ul>
+      </div>
+      <div class="col-card bad"><h3>◆ Risks / weaknesses</h3>
+        <ul class="clean">
+          <li><b>George opened the drug-testing door</b> — his own 4/17 depo admissions make D.E. 66 well-built. Lead with HER admissions, not his testimony (tu-quoque risk).</li>
+          <li><b>George's own disclosure default</b> — Financial Affidavit + Cert. of Compliance + parenting course were overdue while Ruth complied. Biggest clean-hands exposure. <b>Must cure.</b></li>
+          <li><b>Toby Center / Cohen supervisor reports cut AGAINST George</b> — mostly favorable to Ruth. Effectively her exhibit; don't cite as restriction nexus.</li>
+          <li><b>§742.031(2) mother-presumption is live</b> — Delgado's order silent on timesharing → statute presumes Mother sole until a temp order sets timesharing.</li>
+          <li><b>The operative petition under-asks + pleads no facts</b> — ¶9 "majority" vs. WHEREFORE "at least equal" concedes the 50/50 she now demands. Needs amendment.</li>
+          <li><b>Nexus rule cuts both ways</b> — bare positive test / refusal alone won't restrict Ruth (<i>TG</i>, <i>Frye</i>); a permanent supervised-only cutoff isn't supportable on today's thin nexus and risks reversal.</li>
+          <li><b>Cross-exam soft spots</b> — alleged coach threat (denied), contested body-shaming allegation. Keep out of filings; prep for hearing.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="sec">Evidence inventory</h2>
+    <div class="tscroll"><table>
+      <thead><tr><th>Item</th><th>What it proves</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td class="it">10/24/25 urine — THC POSITIVE (Ruth)</td><td>MJ use after her claimed 5/11/25 cutoff; all else negative</td><td><span class="chip c-have">IN HAND</span> business-records cert + chain-of-custody unconfirmed</td></tr>
+        <tr><td class="it">12/22/25 hair follicle — NEGATIVE (Ruth)</td><td>Her exculpatory exhibit; ~90-day window may miss Oct use; now stale</td><td><span class="chip c-need">READ + RECONCILE</span> before hearing</td></tr>
+        <tr><td class="it">Medical-marijuana card</td><td>Judgment/perception; ties card to her sworn anxiety. Not a standalone restriction ground</td><td><span class="chip c-have">IN HAND</span> depo admission not pinned</td></tr>
+        <tr><td class="it">Mutual testing offered → refused</td><td>Leverage: George offered immediate mutual hair+urine at his cost (6/29); Ruth refused (7/1)</td><td><span class="chip c-have">IN HAND</span> offer letter + refusal email</td></tr>
+        <tr><td class="it">Ruth's 12/8/25 Financial Affidavit</td><td>Cash/stocks/retirement BLANK; sworn $7,384/mo; only asset a $23k Mercedes</td><td><span class="chip c-have">IN HAND</span> verbatim-confirmed</td></tr>
+        <tr><td class="it">Certified subpoena returns (round 1)</td><td>Undisclosed TD Bank ×3 + Chase "Lioness Group" business acct; PayPal/Venmo; Midland Life ×2</td><td><span class="chip c-have">CERTIFIED</span> PayPal zip unopened; caution: 6-figure = gross pass-through</td></tr>
+        <tr><td class="it">TD Bank ×5283 statements</td><td>Luxury spend vs. "no money": $18,285 deposits one cycle (Bloomingdale's, Nordstrom)</td><td><span class="chip c-have">IN HAND</span> keep cycles distinct</td></tr>
+        <tr><td class="it">Round-2 asset subpoenas</td><td>Concealment / §61.30 income imputation (BofA, Truist, Fidelity, Citi, WF Advisors)</td><td><span class="chip c-sub">DRAFTED / HELD</span> reserve for after counsel</td></tr>
+        <tr><td class="it">133 mph Instagram driving video</td><td>Judgment / recklessness §61.13(3)(g) — child not in car</td><td><span class="chip c-need">EXPORT</span> preserve original + metadata</td></tr>
+        <tr><td class="it">Luxury-lifestyle IG posts</td><td>Candor / moral fitness vs. sworn "no money"</td><td><span class="chip c-need">EXPORT</span> preserve w/ dates</td></tr>
+        <tr><td class="it">OFW-video incidents (Dec 3 / ~Dec 25)</td><td>Apparent impairment; child pulled into adult conversations</td><td><span class="chip c-need">PULL OFW MSG</span> George downloading</td></tr>
+        <tr><td class="it">Grandmother (Addy Gonzalez) 7/1 affidavit</td><td>Third-party reliance §61.13(3)(b),(c); §61.20 driver; collides w/ her trauma testimony</td><td><span class="chip c-have">IN HAND</span> notary shares affiant surname — §117.107(11) jurat flag, confirm relationship</td></tr>
+        <tr><td class="it">Depositions (Ruth 9/26 + 4/17; George 9/26)</td><td>MJ use; joint drug use; affidavit-curation admission; Hawaii jail-threat duress</td><td><span class="chip c-have">OCR IN HAND</span> re-pin page:line vs. certified</td></tr>
+        <tr><td class="it">Certified Delgado DV1 transcript</td><td>Ruth aggressor; neither in fear; both petitions denied</td><td><span class="chip c-have">IN HAND</span></td></tr>
+        <tr><td class="it">Paola Giraldo associate report</td><td>George alleges joint drug use / escort work; corroborated in his depo + her own 2/17 affidavit</td><td><span class="chip c-seal">FILE ONLY</span> defamation exposure — never in plan text/correspondence</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 class="sec">Key impeachment — Ruth's contradictions</h2>
+    <div class="tscroll"><table class="imp">
+      <thead><tr><th>Topic</th><th>She swore</th><th>The record</th><th>Cite</th></tr></thead>
+      <tbody>
+        <tr><td class="topic">Marijuana</td><td class="said">"not used since May 11, 2025" (OFW 1/17)</td><td class="real">10/24 THC+ urine; own OFW 1/2 "single gummy for sleep"; depo "I do… to sleep"</td><td>lab; OFW; Depo 9/26 p.26,46</td></tr>
+        <tr><td class="topic">Aggressor</td><td class="said">"Mr. Navarro was the aggressor" (2/17 aff.)</td><td class="real">Delgado: "your client is the aggressor"; she was charged w/ battery</td><td>Tr. 211; 004153</td></tr>
+        <tr><td class="topic">Dislocated jaw</td><td class="said">"MRI showed a dislocation" (SYG ¶8)</td><td class="real">Own MRI = disc displacement (soft tissue); CareSpot "no dislocation, no bruising"</td><td>SYG ¶8; CareSpot 5/12</td></tr>
+        <tr><td class="topic">"Punched"</td><td class="said">"punched me, left face" (Tr. 135)</td><td class="real">Told deputies only "he attacked me"; no marks 11:44pm or booking</td><td>Tr. 173-174</td></tr>
+        <tr><td class="topic">Financials</td><td class="said">blank affidavit (12/8)</td><td class="real">Own certified TD + Chase/Lioness returns; depo admits "selectively included/excluded"</td><td>FA vs. returns; Depo 4/17 31:8-21</td></tr>
+        <tr><td class="topic">"No money"</td><td class="said">$800/wk visitation "unaffordable"</td><td class="real">$18,285 deposits + luxury retail one cycle</td><td>Depo 52:18; TD ×5283</td></tr>
+        <tr><td class="topic">Grandmother home</td><td class="said">demands visits at her mother's home</td><td class="real">depo: "childhood trauma… abandonment… no close relationship" with that mother</td><td>Depo 9/26 p.53-54</td></tr>
+        <tr><td class="topic">Cocaine</td><td class="said">"personally witnessed Father ingest cocaine" (6/22, sworn)</td><td class="real">earlier: did NOT witness; basis "he told me"</td><td>Depo ~45</td></tr>
+        <tr><td class="topic">Timesharing</td><td class="said">"50/50" (11/11)</td><td class="real">"100% / SOLE" (sworn counter-pet. 11/6)</td><td>Counter-Pet. ¶8.2.1</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 class="sec">Witnesses</h2>
+    <ul class="clean">
+      <li><b>George Navarro</b> — 20-yr paramedic; Ruth's 2/1 impairment; Hawaii duress.</li>
+      <li><b>Erica Cohen (Toby Center)</b> — ⚠ mostly favorable to Ruth; salvageable only on tardiness + food-control entries.</li>
+      <li><b>Addy Gonzalez (grandmother)</b> — 7/1 hardship affidavit; venue-exclusion / §61.20 subject.</li>
+      <li><b>Deputies Johnson &amp; Santos</b> — no marks on Ruth's face at scene/booking.</li>
+      <li><b>Records custodians</b> — Med Health lab; TD/Chase/PayPal/Midland for certified returns.</li>
+      <li><b>Possible neutral</b> — §61.20 social-investigation evaluator (requested, not appointed).</li>
+    </ul>
+
+    <h2 class="sec">Live strategy — next moves</h2>
+    <div class="rail" style="padding:4px 16px">
+      <div class="move"><span class="chip mchip m-draft">DO NOW</span><div class="m-b"><span class="m-t">Cure George's mandatory disclosure</span> — FA (12.902), Cert. of Compliance (12.932), guidelines worksheet, UCCJEA, parenting course. Highest-priority clean-hands precondition.</div></div>
+      <div class="move"><span class="chip mchip m-filed">FILED 6/30</span><div class="m-b"><span class="m-t">D.E. 66 drug-testing response</span> — # 251483353. Opposition on missing conferral + wrong vehicle; embraces mutual testing.</div></div>
+      <div class="move"><span class="chip mchip m-draft">DRAFT</span><div class="m-b"><span class="m-t">D.E. 63 travel-restriction response</span> — mootness + Rule 1.610 fail + vacation ≠ relocation. Needs date/sign + audit.</div></div>
+      <div class="move"><span class="chip mchip m-draft">STRATEGY LOCKED</span><div class="m-b"><span class="m-t">D.E. 14 temp-relief response</span> — five-layer attack on the March 2024 agreement (superseded / unconscionable+duress / changed circumstances / stale non-guidelines $3,500 / §61.20 first). Draft not yet written; writ-posture undecided.</div></div>
+      <div class="move"><span class="chip mchip m-held">TIME-SENSITIVE</span><div class="m-b"><span class="m-t">§61.20 social-investigation motion</span> (both homes incl. grandmother's) — powered by the trauma contradiction. Offered, not started; needed before Nov 16.</div></div>
+      <div class="move"><span class="chip mchip m-held">GAP LISTED</span><div class="m-b"><span class="m-t">Amended (verified) Petition</span> — cure under-pleading (primary/majority, supervised step-up, sole responsibility alt, temp timesharing to kill §742.031(2), §61.20). Needs Motion for Leave; facts must clear the fact-source ledger.</div></div>
+      <div class="move"><span class="chip mchip m-draft">MERGED DRAFT</span><div class="m-b"><span class="m-t">Step-up parenting plan</span> — Vacciana agreed 7/1 to review. Phase 0 supervised → 4 fixed endpoint (George primary + majority; objective triggers, no human gatekeeper, "clean test" = impairment not bare THC, no equal-time endpoint, grandmother-home excluded). Awaits George's bracket numbers.</div></div>
+      <div class="move"><span class="chip mchip m-held">RESERVED</span><div class="m-b"><span class="m-t">Discovery sanctions</span> — Ruth's ~9-mo default (Rule 12.380) + motion to compel her complete financial affidavit. Notice once George has counsel.</div></div>
+    </div>
+
+    <h2 class="sec">Open decisions awaiting George</h2>
+    <ol class="dec">
+      <li><b>Writ posture for the D.E. 14 response</b> — A defensive-only (recommended) vs. B advocate/restrict-her-now (firming toward B) vs. C hold off. Drives whether any affirmative move files while the writ pends.</li>
+      <li><b>Greenlight the Amended Petition / Motion for Leave</b> — and whether to plead the cocaine/substance facts given George's own turnabout exposure.</li>
+      <li><b>Sole vs. shared-with-ultimate responsibility</b> — opening = SOLE; fallback = shared with Father ultimate.</li>
+      <li><b>Step-up bracket numbers</b> — attendance %, phase lengths, test counts, transport, passport holder, parenting coordinator y/n, therapy cadence.</li>
+      <li><b>Plan endpoint + support strategy</b> — fixed Phase 4 schedule; support recalc-per-phase vs. fixed; supervision-cost split.</li>
+      <li><b>Supervisor choice</b> — professional program vs. neutral adult (grandmother's home excluded).</li>
+      <li><b>Send the 10-question step-up info request</b> — drafted but NEVER sent; gates the proposal letter's accuracy.</li>
+      <li><b>File the held cross-motion to compel Ruth's testing?</b> and/or a parallel Rule 12.380 sanctions motion?</li>
+    </ol>
+
+    <p class="src" style="margin-top:18px">Do-not-overreach flags: the Lioness/Chase six-figure numbers are gross business pass-through, not Ruth's wealth (don't equate); the Pembroke Pines condo is a Lady Bird deed (don't claim she "hid" it); don't call the grandmother's affidavit "false" — use it for reliance + venue, not fraud.</p>
+  </div>
+
+  <!-- ================= DV2 ================= -->
+  <div class="panel" id="dv2" hidden>
+    <div class="theory"><span class="k">Defense theory</span>
+      DV2 re-packages the same May 10, 2025 incident Gomez already lost in DV1 (Delgado found <em>her</em> the aggressor and neither party in fear), plus a February 2026 social encounter. On the record she cannot prove an act of domestic violence or an <em>objectively reasonable fear of imminent</em> danger — and her own conduct (voluntary contact, ~200 fear-free OFW messages, and repeatedly seeking proximity to George after filing) refutes the fear she swore to.</div>
+
+    <h2 class="sec">Next battle</h2>
+    <div class="rail">
+      <div class="stage"><div class="date">Now</div><div class="st-b"><div class="st-t">Writ of prohibition — 4th DCA 4D2026-1879 (fee paid 7/5)</div><div class="st-n">Challenges Rowe's authority after she denied the Rule 2.330 disqualification (6/22). Writ does NOT auto-halt Rowe — only a DCA order to show cause auto-stays her (9.100(h)). Injunction stays in full force meanwhile — keep complying.</div></div></div>
+      <div class="stage"><div class="date">Jul 13 2026</div><div class="st-b"><div class="st-t">DV2 hearing, 9:00am — Courtroom 5, Delray</div><div class="st-n">If the DCA hasn't ruled on the writ → STATUS conference; otherwise the FINAL injunction hearing (Rowe, 6/29).</div></div></div>
+      <div class="stage"><div class="date">~Jul 9 2026</div><div class="st-b"><div class="st-t">Ruth's interrogatory + 2nd RFP responses due</div><div class="st-n">4 days before the hearing. If late/deficient: A.O. 3.202 meet-and-confer letter only — no motion to compel while the writ pends.</div></div></div>
+    </div>
+
+    <h2 class="sec">What Petitioner must prove</h2>
+    <ul class="clean">
+      <li><b>Standard:</b> greater weight of the evidence (preponderance) — §741.30 is civil with no statutory heightening. <b>Do NOT affirmatively argue "clear and convincing"</b> (no authority; Rule 2.515(d)(2) risk) — but at the 6/1 hearing Vacciana and the Court landed on clear-and-convincing on the record, so she can't now drop to preponderance without contradicting herself. <b>George wins on sufficiency, not the burden.</b></li>
+      <li><b>Elements §741.30(6)(a):</b> either (1) Ruth is the victim of an <b>act of DV</b> (§741.28), OR (2) an <b>objectively reasonable fear of imminent</b> danger. Fear must be objective + imminent, not subjective/generalized. Harassment, remote/isolated incidents, uncivil conduct don't qualify. Court limited to the pleaded facts.</li>
+      <li><i>Sufficiency spine (verified): Mitchell 198 So.3d 1096; Giallanza 787 So.2d 162; Douglas 252 So.3d 791; Gill 50 So.3d 772; Sanchez 138 So.3d 1165.</i></li>
+    </ul>
+
+    <h2 class="sec">Where her proof is weak vs. risks</h2>
+    <div class="cols">
+      <div class="col-card good"><h3>◆ Her proof is weak</h3>
+        <ul class="clean">
+          <li><b>DV1 Delgado finding (the anchor)</b> — same incident: Gomez the aggressor (Tr. 211), neither in fear (Tr. 212), both "weaponizing" (Tr. 213), both denied. Comes in by judicial notice.</li>
+          <li><b>Never said "afraid" in ~200 OFW messages</b> since 10/21 (conceded, Depo 4/17 26:01-05).</li>
+          <li><b>She sought proximity AFTER filing</b> — 13 dated incidents Feb 22–May 8 (bleachers, ~40-ft parking-lot follow, ~5 ft to his girlfriend, "massage" emails). Fear doesn't close distance.</li>
+          <li><b>Feb 1 "trigger" was voluntary + safe</b> — favorite DJ, drank, officer present (no 911), posted videos, left by Uber, texted "LOL." Her own 2/1 9:57am OFW: "we bumped into each other."</li>
+          <li><b>Friendly OFW 3 days before she swore fear</b> — 2/14: "You have a great time with your gf and [son]… Gn."</li>
+          <li><b>Sat on the signed affidavit ~7 days</b> (signed 2/17, filed 2/24) — went to Yardbird + practices in between.</li>
+          <li><b>Firearms overclaim</b> — "multiple firearms" → "I know I saw one" (4/17 29:18).</li>
+          <li><b>PTSD overclaim</b> — "diagnosed with PTSD" → "No" record (4/17 28:14).</li>
+          <li><b>No-contact order ran against HER</b> (4/17 11:07); she admitted curating the affidavit (4/17 31:8-21).</li>
+          <li><b>Truncated 3/6 chain</b> — her OSC quotes his de-escalating texts as "harassment," omits her own 8:05am reply.</li>
+          <li><b>Injury refuted by her own records</b> — CareSpot "no fracture, no dislocation, no bruising"; jaw diagnosed 2020.</li>
+        </ul>
+      </div>
+      <div class="col-card bad"><h3>◆ Risks / traps</h3>
+        <ul class="clean">
+          <li><b>The Burke SYG order is the mirror of Delgado</b> — found Gomez NOT the aggressor, self-defense, and credited her prior-abuse allegations. Judicial notice of Delgado <b>opens the door</b> to Burke. Run the Motion in Limine (exclude Burke) TOGETHER with the judicial-notice motion.</li>
+          <li><b>Delgado is not a vindication</b> — he disbelieved both, found George "weaponizing," said "I don't believe you're afraid of her." Use the favorable lines; don't oversell.</li>
+          <li><b>Waiver trap</b> — while the writ pends, don't ask Rowe to rule on the merits; amending/re-noticing the heard MTD risks an affirmative-relief waiver of the disqualification position. Stay defensive/ministerial.</li>
+          <li><b>A.O. 5.203 / no emergency-hearing asks</b> — her division relegated the trial-court stay to "ordinary course" and denied an emergency hearing (6/23).</li>
+          <li><b>Guard George's own doors</b> — "may have some PTSD" (Tr. 53); don't reopen May 10 (wakes Burke); use only her OFW messages, not the SMS thread; Feb 26 conversation George started.</li>
+          <li><b>Sealed records</b> — SYG (004153) + CYBER (3841) sealed; can't judicially notice contents without resolving the seal.</li>
+          <li><b>Injunction active + enforceable throughout</b> — any contact = independent contempt/criminal exposure.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="sec">Evidence inventory</h2>
+    <div class="tscroll"><table>
+      <thead><tr><th>Item</th><th>What it proves</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td class="it">Delgado 10/21 transcript Vol. II</td><td>Gomez aggressor; neither in fear; injury impeached; both denied (Tr. 210-213)</td><td><span class="chip c-have">CERTIFIED</span> re-pin lines before reading aloud</td></tr>
+        <tr><td class="it">Gomez depo 4/17/26 (DV2)</td><td>Firearms→"one"; PTSD no-record; NCO ran against her; never afraid in OFW; affidavit curation; custody motive</td><td><span class="chip c-have">CERTIFIED COPY</span> use it, not the compressed dump</td></tr>
+        <tr><td class="it">Gomez depo 9/26/25 (DV1)</td><td>Hit him "in self-defense"; own drug use; jaw only "after May 11"; equal-timesharing concession</td><td><span class="chip c-have">OCR</span> re-pin vs. certified</td></tr>
+        <tr><td class="it">Annotated 2/17/26 fear affidavit</td><td>The document DV2 stands on; four-corners target</td><td><span class="chip c-have">IN HAND</span> use clean PDF (OCR garbled); margin notes NOT sworn</td></tr>
+        <tr><td class="it">Proximity Events Exhibit (13 incidents)</td><td>Conduct inconsistent with fear; manufactured contact</td><td><span class="chip c-need">VIDEOS EXPORT</span> oath-vs-oath without them</td></tr>
+        <tr><td class="it">OFW full report (258 pp, 305 msgs)</td><td>~200 messages, zero fear language; 2/1 + 2/14 friendly threads</td><td><span class="chip c-need">CLEAN THREAD EXPORTS</span> as Exhibits A/B</td></tr>
+        <tr><td class="it">Sealed SYG order (Burke, 004153)</td><td>Double-edged: Gomez NOT aggressor / self-defense; credited her prior-abuse claims</td><td><span class="chip c-seal">SEALED</span> can't JN without resolving seal</td></tr>
+        <tr><td class="it">5/4/26 hearing transcript</td><td>Check the "preponderance concession" Vacciana claims Rudman made</td><td><span class="chip c-sub">ORDER IT</span> existence unverified</td></tr>
+        <tr><td class="it">Certified 6/1/26 transcript</td><td>Standard-of-proof exchange (clear-and-convincing); candor correction</td><td><span class="chip c-sub">ORDER CERTIFIED</span> vault copy is unofficial only</td></tr>
+        <tr><td class="it">CareSpot 5/12 x-ray + Buen Pastor MRI</td><td>"No fracture/dislocation/bruising"; MRI = soft-tissue disc displacement</td><td><span class="chip c-have">IN HAND</span></td></tr>
+        <tr><td class="it">Financial affidavit vs. TD Bank</td><td>Blank cash/stocks vs. $13-18k/mo deposits + luxury spend</td><td><span class="chip c-have">IN HAND</span> keep cycles distinct</td></tr>
+        <tr><td class="it">NCO for George (5/11/25)</td><td>Order ran against Gomez (defendant), Navarro protected</td><td><span class="chip c-have">IN HAND</span></td></tr>
+        <tr><td class="it">Affidavit in Opposition (v3)</td><td>Paragraph-by-paragraph four-corners rebuttal of her 2/17 affidavit</td><td><span class="chip c-draft">DRAFT</span> notarize; Williams CoS bracket open; pairs w/ held JN motion</td></tr>
+        <tr><td class="it">Original DV1 petition/affidavit</td><td>Her earliest sworn "punched" wording + date vs. CareSpot</td><td><span class="chip c-sub">CERTIFIED COPY FROM CLERK</span> not in vault</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 class="sec">Key impeachment — Ruth's contradictions</h2>
+    <div class="tscroll"><table class="imp">
+      <thead><tr><th>Topic</th><th>She swore</th><th>The record</th><th>Cite</th></tr></thead>
+      <tbody>
+        <tr><td class="topic">Firearms</td><td class="said">"carries multiple firearms" (2/17 aff.)</td><td class="real">"I know I saw one"</td><td>Depo 4/17 29:18</td></tr>
+        <tr><td class="topic">PTSD</td><td class="said">"diagnosed with PTSD" (2/17 aff.)</td><td class="real">"No" record; "repeating what he said in court"</td><td>Depo 4/17 28:14</td></tr>
+        <tr><td class="topic">No-contact order</td><td class="said">"against George" (2/17 aff.)</td><td class="real">ran against HER</td><td>Depo 4/17 11:07; NCO</td></tr>
+        <tr><td class="topic">Aggressor</td><td class="said">"Mr. Navarro was the aggressor" (sworn)</td><td class="real">Delgado: "your client is the aggressor"</td><td>Tr. 211:4-6</td></tr>
+        <tr><td class="topic">Fear vs. OFW</td><td class="said">"in fear for my safety"</td><td class="real">never said afraid in ~200 OFW msgs</td><td>Depo 4/17 26:01-05</td></tr>
+        <tr><td class="topic">Fear vs. Feb 1</td><td class="said">"terrified… fear he was following"</td><td class="real">voluntary; officer present; Uber home; "we bumped into each other"</td><td>Depo 14-17; OFW 2/1</td></tr>
+        <tr><td class="topic">Dislocated jaw</td><td class="said">"MRI showed dislocation" (SYG ¶8)</td><td class="real">own MRI = disc displacement; CareSpot "no dislocation"</td><td>SYG ¶8; CareSpot</td></tr>
+        <tr><td class="topic">Cocaine</td><td class="said">"personally witnessed" (6/22, sworn)</td><td class="real">earlier: did NOT witness; "he told me"</td><td>Depo 9/26 ~45</td></tr>
+      </tbody>
+    </table></div>
+    <p class="src">Master list = 58-item Contradiction Index. Sworn-vs-sworn set (firearms, PTSD, NCO, curation) also supports §837 perjury / §57.105 — route through fl-perjury-false-statements + fl-sanctions first. Candor flag: Vacciana's 6/29 "Rudman conceded preponderance" is unsupported by the 6/1 transcript — correct it at the hearing, don't file standalone while the writ pends.</p>
+
+    <h2 class="sec">Witnesses &amp; cross of Gomez</h2>
+    <ul class="clean">
+      <li><b>Ruth Gomez (adverse — the whole case)</b> — 5 cross chapters: (1A) timeline of no fear [LEAD]; (1) no objectively reasonable fear of imminent DV; (2) proximity-seeking; (3) prior inconsistent statements (firearms/PTSD/NCO); (4) the Delgado adjudication; (5) credibility (drug use, curation, custody motive). Method: commit → credit → confront. <b>Do NOT ask "are you afraid of me"</b> — she'll say yes. Attack objective reasonableness + conduct.</li>
+      <li><b>Delgado's findings</b> — documentary, via judicial notice; the aggressor/no-fear anchor.</li>
+      <li><b>DV1 witnesses of record</b> — Dr. Pomar (dental expert; demolished the jaw injury), Dr. Daili, deputies Johnson/Santos — usable via the transcript. Live availability for 7/13 not established.</li>
+      <li><b>George Navarro (self)</b> — corroborates the proximity record. Guard his own doors (PTSD line, Feb 26, SMS thread).</li>
+    </ul>
+
+    <h2 class="sec">Live strategy — next moves</h2>
+    <div class="rail" style="padding:4px 16px">
+      <div class="move"><span class="chip mchip m-watch">PENDING DCA</span><div class="m-b"><span class="m-t">Writ + stay sequence</span> — fee paid 7/5. Watch the DCA docket daily for an OSC (auto-stays Rowe, converts 7/13 to status).</div></div>
+      <div class="move"><span class="chip mchip m-filed">READY</span><div class="m-b"><span class="m-t">Involuntary dismissal at the final hearing</span> — when Gomez rests, move under Rule 1.420(b)/12.420(b) for failure to prove a prima facie case. Podium script + case spine ready; renew at close, preserve for appeal.</div></div>
+      <div class="move"><span class="chip mchip m-draft">DRAFTS PENDING</span><div class="m-b"><span class="m-t">Notices of Withdrawal</span> — Amended Motion to Unseal + MTD, to clear George's pending matters from Rowe while the writ pends. Awaits George's go + format.</div></div>
+      <div class="move"><span class="chip mchip m-draft">TO ORDER</span><div class="m-b"><span class="m-t">Order the certified 5/4 + 6/1 transcripts</span> — 5/4 for the preponderance-concession check; 6/1 for the standard/candor correction.</div></div>
+      <div class="move"><span class="chip mchip m-held">HELD PAIR</span><div class="m-b"><span class="m-t">Motion in Limine (exclude Burke) + Motion for Judicial Notice (Delgado)</span> — file together. Hearing-day / successor-judge tools; don't set before Rowe while the writ is live.</div></div>
+      <div class="move"><span class="chip mchip m-draft">DRAFT</span><div class="m-b"><span class="m-t">Affidavit in Opposition (v3)</span> — four-corners rebuttal; notarize, resolve Williams CoS, render, e-file with Notice of Filing. Defensive → safe while writ pends.</div></div>
+      <div class="move"><span class="chip mchip m-watch">WATCH 7/9</span><div class="m-b"><span class="m-t">Discovery</span> — her responses due ~7/9. If deficient: A.O. 3.202 letter only — no motion to compel while writ pends.</div></div>
+      <div class="move"><span class="chip mchip m-need">TO EXPORT</span><div class="m-b"><span class="m-t">Assemble exhibits</span> — clean OFW thread exports (2/1, 2/14), proximity videos, certified transcripts, original DV1 petition from the clerk.</div></div>
+    </div>
+
+    <h2 class="sec">Open decisions awaiting George</h2>
+    <ol class="dec">
+      <li><b>Withdraw the Motion to Dismiss vs. hold it</b> — withdrawal (recommended) forfeits the heard-5/4 ruling; sufficiency re-raised via involuntary dismissal at the final hearing.</li>
+      <li><b>Motion to Unseal — press vs. withdraw</b> — unsealing surfaces the double-edged SYG self-defense finding; the Court pointed to an alternative source.</li>
+      <li><b>Finalize the heavier full Motion for Judicial Notice</b> (Delgado + 4/17 admissions + collateral estoppel alt) as companion to the limine?</li>
+      <li><b>Attach the full 258-pp OFW report</b> vs. reference it (attaching puts all her accusations before the court).</li>
+      <li><b>Authorize the certified 5/4 + 6/1 transcript orders.</b></li>
+      <li><b>Format choice</b> for the Notices of Withdrawal (house narrative vs. numbered).</li>
+    </ol>
+  </div>
+
+  <footer>
+    Sources: vault research memos, hearing-prep packets, the 58-item contradiction index, evidence notes, and the master calendar/portfolio (Cowork-Cases → Navarro-v-Gomez-2026), plus the live 4th DCA docket (7/5). Every item traces to a vault file; unsourced/source-pending items are flagged in the underlying memos. Depo page:line + OFW timestamps are OCR-approximate — re-pin against certified transcripts / native exports before any courtroom use. Confidential attorney work product. Not legal advice.
+  </footer>
+</div>
+
+<script>
+  document.querySelector('.tabs').addEventListener('click', e=>{
+    const t=e.target.closest('.tab'); if(!t) return;
+    document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected', x===t));
+    document.querySelectorAll('.panel').forEach(p=>p.hidden = p.id!==t.dataset.panel);
+    window.scrollTo(0,0);
+  });
+</script>

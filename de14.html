@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>D.E. 14 Battle Plan — Beating the Temp-Relief Motion</title>
+<style>
+  :root{
+    --paper:#f4f1e9; --card:#fbfaf6; --ink:#1e1b16; --ink2:#4a453c; --faint:#8a8377;
+    --rule:#d8d2c4; --rule2:#cfc8b6; --oxblood:#7c2d2d; --oxblood-tint:#f0e2df;
+    --red:#a8271d; --red-bg:#f6e2df; --amber:#8a5a06; --amber-bg:#f6ecd6;
+    --green:#2f6a41; --green-bg:#e2eee2; --slate:#3f5566; --slate-bg:#e4ebef; --grey:#615c52;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:26px 20px 80px}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;margin:0}
+  .tnum{font-variant-numeric:tabular-nums}
+  .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--oxblood);font-weight:700}
+  h1{font-size:28px;line-height:1.1;margin:6px 0 4px;text-wrap:balance}
+  header{border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:20px}
+  .sub{color:var(--ink2);font-size:14px}
+
+  .hearingbox{display:flex;gap:18px;flex-wrap:wrap;align-items:center;background:var(--ink);color:#f3ede1;border-radius:8px;padding:16px 20px;margin:16px 0 22px}
+  .hearingbox .big{font-family:Georgia,serif;font-size:22px;font-weight:600;color:#fff}
+  .hearingbox .meta{font-size:12.5px;color:#c9b8a0;line-height:1.5}
+  .hearingbox .cd{margin-left:auto;text-align:right}
+  .hearingbox .cd .n{font-family:Georgia,serif;font-size:34px;font-weight:700;color:#e8c9a0;line-height:1}
+  .hearingbox .cd .l{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#c9b8a0}
+
+  .flag{background:var(--amber-bg);border:1px solid #e0cfa0;border-left:4px solid var(--amber);border-radius:4px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:#5c4a12}
+  .flag b{color:var(--amber)}
+
+  h2.sec{font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:var(--oxblood);font-weight:700;font-family:-apple-system,sans-serif;margin:34px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--rule2)}
+
+  .obj{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .obj .c{border:1px solid var(--rule);border-radius:8px;padding:14px 16px;background:var(--card)}
+  .obj .c h3{font-size:13px;margin-bottom:9px}
+  .obj .c.her h3{color:var(--red)} .obj .c.you h3{color:var(--green)}
+  .obj ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink2);display:flex;flex-direction:column;gap:5px}
+
+  .layer{border:1px solid var(--rule);border-radius:8px;background:var(--card);padding:14px 16px 14px 52px;position:relative;margin-bottom:11px}
+  .layer .no{position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--oxblood);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+  .layer h3{font-size:15px;margin-bottom:4px}
+  .layer p{margin:0;font-size:13px;color:var(--ink2)}
+  .layer .ev{margin-top:7px;font-size:12px;color:var(--green);font-weight:600}
+  .layer .ev::before{content:"⬥ backed by: ";color:var(--faint);font-weight:400;font-style:italic}
+
+  .tscroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);font-weight:700;padding:9px 10px 6px;border-bottom:1px solid var(--rule)}
+  td{padding:9px 10px;border-bottom:1px solid var(--rule);font-size:13px;vertical-align:top;color:var(--ink2)}
+  td.el{font-weight:600;color:var(--ink);white-space:nowrap}
+
+  /* timeline / checklist */
+  .phase{margin-bottom:8px;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--card)}
+  .phase>summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;gap:12px;align-items:baseline}
+  .phase>summary::-webkit-details-marker{display:none}
+  .phase>summary::before{content:"▸";color:var(--oxblood);font-size:12px}
+  .phase[open]>summary::before{content:"▾"}
+  .phase .when{font-family:Georgia,serif;font-weight:600;font-size:15px;min-width:150px}
+  .phase .goal{font-size:12.5px;color:var(--ink2);flex:1}
+  .phase .tasks{padding:2px 16px 14px 40px;display:flex;flex-direction:column;gap:9px}
+  .chk{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:var(--ink2)}
+  .chk input{margin-top:3px;width:15px;height:15px;accent-color:var(--oxblood);flex-shrink:0}
+  .chk b{color:var(--ink)}
+  .chk.done label{text-decoration:line-through;color:var(--faint)}
+  .tag{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.04em;padding:1px 6px;border-radius:3px;margin-right:6px;vertical-align:1px}
+  .t-def{background:var(--green-bg);color:var(--green)}
+  .t-optB{background:var(--amber-bg);color:var(--amber)}
+  .t-must{background:var(--red-bg);color:var(--red)}
+
+  .script{counter-reset:step;display:flex;flex-direction:column;gap:10px}
+  .step{border-left:3px solid var(--oxblood);padding:4px 0 4px 16px}
+  .step .h{font-weight:600;font-size:14px;color:var(--ink)}
+  .step .h .min{color:var(--faint);font-weight:400;font-size:12px;font-variant-numeric:tabular-nums}
+  .step p{margin:3px 0 0;font-size:13px;color:var(--ink2)}
+
+  .fork{background:var(--oxblood-tint);border:1px solid #e2c9c5;border-radius:8px;padding:16px 18px}
+  .fork h3{font-size:14px;color:var(--oxblood);margin-bottom:8px}
+  .fork .opt{font-size:13px;color:var(--ink2);margin-bottom:7px}
+  .fork .opt b{color:var(--ink)}
+
+  ul.dont{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+  ul.dont li{font-size:13px;color:var(--ink2);padding-left:22px;position:relative}
+  ul.dont li::before{content:"✕";position:absolute;left:0;color:var(--red);font-weight:700}
+  footer{margin-top:32px;font-size:11.5px;color:var(--faint);line-height:1.6;border-top:1px solid var(--rule);padding-top:14px}
+  @media(max-width:720px){.obj{grid-template-columns:1fr}.phase .when{min-width:0}.hearingbox .cd{margin-left:0}}
+</style>
+<div style="max-width:1100px;margin:12px auto 0;padding:10px 16px;font:600 13px -apple-system,sans-serif;background:#ebe6da;border:1px solid #d8d2c4;border-radius:8px">
+Pages: <a href="index.html" style="color:#7c2d2d">Command Center</a> &nbsp;&middot;&nbsp; <a href="war-plan.html" style="color:#7c2d2d">Paternity War Plan</a> &nbsp;&middot;&nbsp; <a href="strategy.html" style="color:#7c2d2d">Strategy &amp; Evidence</a> &nbsp;&middot;&nbsp; <a href="de14.html" style="color:#7c2d2d">D.E. 14 Battle Plan</a></div>
+
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Paternity 8804 &middot; hearing battle plan &middot; confidential</div>
+    <h1>Beating D.E. 14 — Mother's Motion for Temporary Relief</h1>
+    <div class="sub">A working-backward plan to defeat her 50/50 + $3,500 ask and put George's side in fully. Judge Rowe, Courtroom 5, Delray.</div>
+  </header>
+
+  <div class="hearingbox">
+    <div>
+      <div class="big">Temp-Relief Hearing — D.E. 14</div>
+      <div class="meta">Nov 16, 2026 · 1:30 PM · 30 minutes · in person, physical presence required<br>Sets TEMPORARY timesharing + TEMPORARY child support. Cannot be reset except by court order.</div>
+    </div>
+    <div class="cd"><div class="n tnum" id="cd">—</div><div class="l">days out</div></div>
+  </div>
+
+  <div class="flag"><b>Confirm the date.</b> Your Order Specially Setting the hearing reads <b>Nov 16, 1:30 PM</b>. You said Nov 17 — check the order/notice and tell me if it moved; the whole countdown shifts with it. Also confirm the 30-min block (per A.O. 5.207).</div>
+
+  <h2 class="sec">The one thing this hearing decides</h2>
+  <div class="obj">
+    <div class="c her"><h3>◆ What she's trying to get</h3>
+      <ul>
+        <li>50/50 timesharing (2/2/5/5 rotation)</li>
+        <li>$3,500/mo child support</li>
+        <li>Mutual drug testing + psych eval, all costs on George</li>
+        <li>Talking Parents app</li>
+        <li>All anchored to the signed <b>March 6, 2024</b> pre-filing agreement</li>
+      </ul>
+    </div>
+    <div class="c you"><h3>◆ What you want the temp order to say</h3>
+      <ul>
+        <li>George keeps primary residence + majority timesharing (status quo)</li>
+        <li>Ruth on a supervised / stepped schedule, not 50/50</li>
+        <li>Child support set on <b>real §61.30 numbers</b>, not the $3,500 placeholder</li>
+        <li>A §61.20 social investigation ordered before any change</li>
+        <li>Kill the §742.031(2) mother-presumption by getting a temp timesharing order entered</li>
+      </ul>
+    </div>
+  </div>
+  <p style="font-size:12.5px;color:var(--faint);margin-top:10px">Bring a <b>proposed temporary order</b> in your favor + a completed <b>§61.30 child-support guidelines worksheet</b>. Judges in a 30-minute temp hearing often sign a clean proposed order — don't leave the drafting to her side.</p>
+
+  <h2 class="sec">The spine — 5-layer attack on the March 2024 agreement</h2>
+  <p style="font-size:13px;color:var(--ink2);margin:-4px 0 14px">Her whole motion leans on that one signed page. Knock it out and the 50/50 and $3,500 lose their anchor — the hearing becomes an initial best-interest call on the §61.13(3) factors, where her own words hurt her.</p>
+
+  <div class="layer"><div class="no">1</div><h3>Superseded</h3><p>Later court orders (the DV1 supervised-visitation/injunction orders, the paternity adjudication) came AFTER March 2024 and control over a private pre-suit agreement.</p><div class="ev">the post-March-2024 orders of record</div></div>
+  <div class="layer"><div class="no">2</div><h3>Unconscionable + procured by duress</h3><p>George signed under the Hawaii jail-threat pressure; a $2,500/day penalty clause and a 50/50 term extracted that way is not enforceable against the child's best interest.</p><div class="ev">George depo 9/26 (Hawaii duress ~p.9-10, 82)</div></div>
+  <div class="layer"><div class="no">3</div><h3>Changed circumstances</h3><p>Everything material changed since March 2024 — paternity adjudicated, DV1 findings, her THC-positive test, her financial picture. A 2024 snapshot can't set 2026 timesharing.</p><div class="ev">Delgado findings; 10/24 THC+ urine; certified financial returns</div></div>
+  <div class="layer"><div class="no">4</div><h3>The $3,500 was never adjudicated</h3><p>No hearing, no financial affidavits, no §61.30 worksheet ever supported that number — it was a contested demand ($650 vs. higher per the Williams emails). Support must be set on the guidelines with real income, including income imputed from her concealed accounts.</p><div class="ev">Williams 10/23 &amp; 11/3 emails; her blank 12/8 affidavit vs. certified TD/Chase returns</div></div>
+  <div class="layer"><div class="no">5</div><h3>§61.20 first</h3><p>Before the court changes a child's living arrangement on a temp basis, order a social investigation of both homes — including the grandmother's home she wants visits moved to, which collides with her own sworn trauma testimony about that same mother.</p><div class="ev">grandmother 7/1 affidavit vs. Ruth depo 9/26 p.53-54 (trauma)</div></div>
+
+  <h2 class="sec">Evidence → argument map</h2>
+  <div class="tscroll"><table>
+    <thead><tr><th>To win this point…</th><th>…put in this evidence</th><th>Get it ready</th></tr></thead>
+    <tbody>
+      <tr><td class="el">Support isn't $3,500</td><td>Her blank 12/8 financial affidavit + certified TD Bank / Chase-Lioness returns + your §61.30 worksheet</td><td>Motion to compel her complete FA now; build the worksheet</td></tr>
+      <tr><td class="el">She has undisclosed income</td><td>Certified round-1 returns; round-2 asset subpoenas (BofA, Truist, Fidelity, Citi, WF Advisors); her ARNP license for earning capacity</td><td>Round-2 subpoenas drafted/held — serve if posture allows</td></tr>
+      <tr><td class="el">Not 50/50 — you're the primary caregiver</td><td>School records (American Heritage A-average); your day-to-day caregiving; §744.301 co-equal guardian</td><td>Pull school records; declaration of the daily routine</td></tr>
+      <tr><td class="el">Her judgment / candor is at issue</td><td>10/24 THC-positive urine; "no MJ since 5/11" vs. own OFW "gummy"; luxury spend vs. "no money"; 133 mph video</td><td>Confirm lab cert + chain; export IG video w/ metadata</td></tr>
+      <tr><td class="el">Don't move visits to grandma's</td><td>Grandmother 7/1 affidavit set against Ruth's sworn trauma testimony about that same mother</td><td>In hand; check the §117.107(11) notary flag</td></tr>
+      <tr><td class="el">Drug-testing turnabout is neutralized</td><td>Your clean-test readiness + the offered/refused mutual-testing exchange (offered 6/29, she refused 7/1)</td><td>In hand (offer letter + refusal email)</td></tr>
+      <tr><td class="el">Prior neutral finding favors you</td><td>Certified Delgado DV1 transcript (aggressor / neither in fear / both denied)</td><td>In hand — re-pin the lines</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 class="sec">Countdown — what to do, working back from the hearing</h2>
+  <p style="font-size:12.5px;color:var(--faint);margin:-4px 0 12px"><span class="tag t-must">MUST</span> do regardless &middot; <span class="tag t-def">DEFENSE</span> safe while the writ pends &middot; <span class="tag t-optB">OPT-B</span> only if you choose the affirmative posture. Ticks save in this browser.</p>
+
+  <details class="phase" open><summary><span class="when">Now → late July</span><span class="goal">Clean your own house + set the discovery engine</span></summary>
+    <div class="tasks">
+      <div class="chk"><input type="checkbox" id="c1"><label for="c1"><span class="tag t-must">MUST</span><b>Cure George's mandatory disclosure</b> — Financial Affidavit (12.902), Certificate of Compliance (12.932), guidelines worksheet (12.902(e)), UCCJEA (12.902(d)), parenting-course certificate (§61.21). This is the clean-hands precondition to everything; she already complied.</label></div>
+      <div class="chk"><input type="checkbox" id="c2"><label for="c2"><span class="tag t-must">MUST</span><b>Decide the writ posture (A / B / C)</b> — it gates every affirmative filing below. Default A defensive is safe; B unlocks the amended petition + §61.20 motion.</label></div>
+      <div class="chk"><input type="checkbox" id="c3"><label for="c3"><span class="tag t-def">DEFENSE</span><b>Motion to compel Ruth's complete/amended financial affidavit</b> (Rule 12.285) — her blank affidavit is the doorway to killing $3,500. Notice it for a hearing.</label></div>
+      <div class="chk"><input type="checkbox" id="c4"><label for="c4"><span class="tag t-def">DEFENSE</span><b>Order any certified transcripts you'll cite</b> (Delgado; the depo pages) so cites are courtroom-clean.</label></div>
+      <div class="chk"><input type="checkbox" id="c5"><label for="c5"><span class="tag t-optB">OPT-B</span><b>Serve round-2 asset subpoenas</b> (BofA, Truist, Fidelity, Citi, WF Advisors) — for income imputation. 10-day nonparty notice → build the clock in.</label></div>
+    </div>
+  </details>
+
+  <details class="phase"><summary><span class="when">August</span><span class="goal">Get the social investigation moving — it needs lead time</span></summary>
+    <div class="tasks">
+      <div class="chk"><input type="checkbox" id="c6"><label for="c6"><span class="tag t-optB">OPT-B</span><b>File the §61.20 / Rule 12.364 social-investigation motion</b> (both homes, incl. the grandmother's). A study takes weeks — file early enough that it's done before Nov 16, or you lose it.</label></div>
+      <div class="chk"><input type="checkbox" id="c7"><label for="c7"><span class="tag t-def">DEFENSE</span><b>Build the §61.30 guidelines worksheet</b> with real numbers from the certified returns + imputed income. This is the exhibit that replaces $3,500.</label></div>
+      <div class="chk"><input type="checkbox" id="c8"><label for="c8"><span class="tag t-def">DEFENSE</span><b>Export + authenticate the digital evidence</b> — 133 mph IG video (original + metadata), luxury-lifestyle posts (dated), the OFW-video incidents. Preserve originals.</label></div>
+      <div class="chk"><input type="checkbox" id="c9"><label for="c9"><span class="tag t-def">DEFENSE</span><b>Confirm the 10/24 lab</b> — business-records certification + chain of custody, so the THC+ result comes in clean.</label></div>
+    </div>
+  </details>
+
+  <details class="phase"><summary><span class="when">September</span><span class="goal">Draft the written response + the amended pleading</span></summary>
+    <div class="tasks">
+      <div class="chk"><input type="checkbox" id="c10"><label for="c10"><span class="tag t-must">MUST</span><b>Draft the written Response in Opposition to D.E. 14</b> — the 5-layer attack, numbered-paragraph format. Run the fact-source ledger first; every fact traces to a record source or gets bracketed.</label></div>
+      <div class="chk"><input type="checkbox" id="c11"><label for="c11"><span class="tag t-optB">OPT-B</span><b>Motion for Leave to File Amended (verified) Petition</b> — cure the under-pleading so you can actually be awarded majority timesharing + a temp order. Pleadings are closed; you need leave.</label></div>
+      <div class="chk"><input type="checkbox" id="c12"><label for="c12"><span class="tag t-def">DEFENSE</span><b>Verify every citation</b> through the three-engine pipeline (Midpage → Descrybe → CourtListener) + the Codex audit. Log each.</label></div>
+      <div class="chk"><input type="checkbox" id="c13"><label for="c13"><span class="tag t-def">DEFENSE</span><b>Draft your proposed Temporary Order</b> in George's favor + attach the guidelines worksheet.</label></div>
+    </div>
+  </details>
+
+  <details class="phase"><summary><span class="when">October</span><span class="goal">Lock exhibits, witnesses, and the cross</span></summary>
+    <div class="tasks">
+      <div class="chk"><input type="checkbox" id="c14"><label for="c14"><span class="tag t-def">DEFENSE</span><b>Build the exhibit binder</b> — tabbed: financial affidavit vs. returns, worksheet, THC lab, school records, Delgado transcript, grandmother affidavit + trauma depo pages, offered/refused testing. Pre-mark; bring 3 copies (court, her, you).</label></div>
+      <div class="chk"><input type="checkbox" id="c15"><label for="c15"><span class="tag t-def">DEFENSE</span><b>Finalize witness list + exhibit list</b> and exchange per the order.</label></div>
+      <div class="chk"><input type="checkbox" id="c16"><label for="c16"><span class="tag t-def">DEFENSE</span><b>Write the cross of Ruth</b> — tight blocks: the $3,500 was never a real agreement; the blank affidavit vs. her accounts; MJ denial vs. THC+; grandmother's home vs. her trauma testimony. Commit → credit → confront.</label></div>
+      <div class="chk"><input type="checkbox" id="c17"><label for="c17"><span class="tag t-def">DEFENSE</span><b>Prep your own direct</b> — the daily-caregiver story; guard your doors (drug-testing turnabout, coach-threat, body-shaming — lead with her admissions, not your testimony).</label></div>
+      <div class="chk"><input type="checkbox" id="c18"><label for="c18"><span class="tag t-def">DEFENSE</span><b>Mediation</b> if ordered (often required before a temp hearing) — the step-up plan is your settlement posture.</label></div>
+    </div>
+  </details>
+
+  <details class="phase"><summary><span class="when">~Nov 6 (10 days out)</span><span class="goal">Narrow the fight</span></summary>
+    <div class="tasks">
+      <div class="chk"><input type="checkbox" id="c19"><label for="c19"><span class="tag t-must">MUST</span><b>Meet with the other side to narrow issues</b> (~10 days prior per the order). Settle what you can; sharpen what's genuinely disputed.</label></div>
+    </div>
+  </details>
+
+  <details class="phase"><summary><span class="when">~Nov 11 (5 days out)</span><span class="goal">File the stipulation</span></summary>
+    <div class="tasks">
+      <div class="chk"><input type="checkbox" id="c20"><label for="c20"><span class="tag t-must">MUST</span><b>File the stipulation of disputed issues</b> (~5 days prior per the order). No amended pleadings without leave after this.</label></div>
+    </div>
+  </details>
+
+  <details class="phase"><summary><span class="when">Hearing week</span><span class="goal">Assemble + rehearse</span></summary>
+    <div class="tasks">
+      <div class="chk"><input type="checkbox" id="c21"><label for="c21"><span class="tag t-def">DEFENSE</span><b>Final binder + 3 copies of every exhibit</b>, proposed order, guidelines worksheet, witness/exhibit lists.</label></div>
+      <div class="chk"><input type="checkbox" id="c22"><label for="c22"><span class="tag t-def">DEFENSE</span><b>Rehearse the 30-minute script</b> (below). Time it. In a 30-min block you get ~10-12 minutes of real argument — be surgical.</label></div>
+      <div class="chk"><input type="checkbox" id="c23"><label for="c23"><span class="tag t-must">MUST</span><b>Confirm logistics</b> — physical presence required; arrive early; know the courtroom (5, Delray).</label></div>
+    </div>
+  </details>
+
+  <h2 class="sec">Hearing day — the 30-minute script</h2>
+  <div class="script">
+    <div class="step"><div class="h">1 · Frame it <span class="min">~1 min</span></div><p>"This is an initial best-interest determination. Her motion rests entirely on a March 2024 pre-suit agreement that is superseded, was signed under duress, and was never adjudicated. Support must be set on the §61.30 guidelines, not on a number no court ever tested."</p></div>
+    <div class="step"><div class="h">2 · Kill the agreement <span class="min">~3 min</span></div><p>Walk the 5 layers fast — superseded, duress/unconscionable, changed circumstances, never-adjudicated $3,500, §61.20-first. Hand up the proposed order.</p></div>
+    <div class="step"><div class="h">3 · Support on real numbers <span class="min">~3 min</span></div><p>Put in her blank affidavit next to the certified returns; hand up your guidelines worksheet. "Her sworn affidavit says zero cash and retirement; her own bank records show $13–18k a month in deposits. The number is a guidelines number, not $3,500."</p></div>
+    <div class="step"><div class="h">4 · Timesharing = status quo + investigation <span class="min">~3 min</span></div><p>You're the established primary caregiver (§744.301 co-equal, no maternal preference); ask for a §61.20 study of both homes before any change; note the grandmother's-home demand collides with her own trauma testimony.</p></div>
+    <div class="step"><div class="h">5 · Neutralize the drug motion <span class="min">~1 min</span></div><p>You already offered mutual testing at your own cost (6/29); she refused (7/1). You'll test today. Move on — don't argue your own history.</p></div>
+    <div class="step"><div class="h">6 · Close <span class="min">~1 min</span></div><p>Ask the court to (a) deny 50/50 and $3,500, (b) set support on the worksheet, (c) keep the child's primary residence with George, (d) order the §61.20 investigation. Leave the proposed order.</p></div>
+  </div>
+
+  <h2 class="sec">The gating decision — pick your posture first</h2>
+  <div class="fork">
+    <h3>Writ posture drives how much of this plan you can run</h3>
+    <div class="opt"><b>Option A — Defensive only (safe default).</b> Oppose her motion, compel her affidavit, set support on the guidelines, ask for the §61.20 study as a response to HER motion. Files nothing that asks Rowe for affirmative relief → no waiver risk while the DV2 writ pends. You can win the "not 50/50, not $3,500" fight on this alone.</div>
+    <div class="opt"><b>Option B — Affirmative (stronger, higher risk).</b> Adds the amended petition (so you can be awarded majority timesharing + a temp order) and a standalone §61.20 motion. More upside, but asking Rowe for affirmative relief could be argued to waive the disqualification position — coordinate with the writ.</div>
+    <div class="opt"><b>Option C — Hold.</b> File nothing affirmative until the DCA rules on the writ. Safest for the writ, weakest for Nov 16.</div>
+    <div class="opt" style="margin-top:4px;color:var(--oxblood)"><b>Recommendation:</b> Run the Option-A spine now (it's all safe and it's most of the win), and decide A-vs-B by early September so the amended petition + §61.20 study still have runway before Nov 16.</div>
+  </div>
+
+  <h2 class="sec">Do-not list</h2>
+  <ul class="dont">
+    <li>Don't lead with George's own drug history — lead with HER admissions (tu-quoque trap).</li>
+    <li>Don't rely on the Toby Center / Cohen reports — they're favorable to her; treat them as her exhibit.</li>
+    <li>Don't ask for a permanent supervised-only cutoff of Ruth on today's thin nexus — it risks reversal. Temp + investigation, then build the nexus.</li>
+    <li>Don't call the grandmother's affidavit "false" — use it for reliance + venue, not fraud.</li>
+    <li>Don't equate the six-figure Lioness/Chase throughput with her personal wealth — it's gross business pass-through.</li>
+    <li>Don't file anything asking Rowe to rule on the DV2 merits while the writ pends.</li>
+  </ul>
+
+  <footer>
+    Built from the vault's D.E. 14 strategy memo, best-interest factor analysis, financial-nondisclosure work product, and the master calendar. Every fact traces to a vault file; OCR-approximate depo/OFW cites must be re-pinned against certified transcripts before courtroom use; run the fact-source ledger + tight-filing-audit before anything is filed. Confidential work product. Not legal advice — procedural planning aid only.
+  </footer>
+</div>
+
+<script>
+  // countdown to Nov 16 2026 13:30 — no Date.now allowed in some sandboxes; guard it
+  try{
+    const target = new Date(2026,10,16,13,30,0);
+    const now = new Date();
+    const d = Math.max(0, Math.ceil((target - now)/86400000));
+    document.getElementById('cd').textContent = d;
+  }catch(e){ document.getElementById('cd').textContent='—'; }
+
+  // persist checkboxes in this browser
+  const KEY='de14plan';
+  const saved = JSON.parse(localStorage.getItem(KEY)||'{}');
+  document.querySelectorAll('.chk input').forEach(box=>{
+    if(saved[box.id]){ box.checked=true; box.closest('.chk').classList.add('done'); }
+    box.addEventListener('change',()=>{
+      saved[box.id]=box.checked; localStorage.setItem(KEY,JSON.stringify(saved));
+      box.closest('.chk').classList.toggle('done', box.checked);
+    });
+  });
+</script>
