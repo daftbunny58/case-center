@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Navarro v. Gomez — Case Command Center</title>
+<style>
+  :root{
+    --paper:#f4f1e9; --paper2:#ebe6da; --card:#fbfaf6;
+    --ink:#1e1b16; --ink2:#4a453c; --faint:#8a8377;
+    --rule:#d8d2c4; --rule2:#cfc8b6;
+    --oxblood:#7c2d2d; --oxblood-tint:#f0e2df;
+    --red:#a8271d; --red-bg:#f6e2df;
+    --amber:#8a5a06; --amber-bg:#f6ecd6;
+    --green:#2f6a41; --green-bg:#e2eee2;
+    --slate:#3f5566; --slate-bg:#e4ebef;
+    --grey:#615c52; --grey-bg:#e9e5db;
+    --pat:#3a4a2f; --pat-bg:#e6eddb; --pat-fg:#41562f;
+    --dv2c:#4a2f3a; --dv2-bg:#f0e0e8; --dv2-fg:#7c2d52;
+    --dv1c:#2f3f4a; --dv1-bg:#e0e9f0; --dv1-fg:#2f5566;
+    --cyberc:#4a442f; --cyber-bg:#efe9d4; --cyber-fg:#6b5f2f;
+    --crim-bg:#e6e4e0; --crim-fg:#555;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:26px 20px 72px}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;margin:0}
+  .tnum{font-variant-numeric:tabular-nums}
+
+  header{border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:18px}
+  .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--oxblood);font-weight:700}
+  h1{font-size:30px;line-height:1.08;margin:6px 0 4px;text-wrap:balance}
+  .sub{color:var(--ink2);font-size:14px}
+  .asof{margin-top:10px;font-size:12px;color:var(--faint);letter-spacing:.02em}
+
+  /* Tabs */
+  .tabs{display:flex;gap:6px;position:sticky;top:0;background:var(--paper);z-index:10;padding:10px 0;border-bottom:1px solid var(--rule);margin-bottom:20px}
+  .tab{font-family:Georgia,serif;font-size:15px;font-weight:600;padding:8px 16px;border-radius:7px 7px 0 0;
+    border:1px solid transparent;background:transparent;color:var(--ink2);cursor:pointer}
+  .tab:hover{color:var(--ink)}
+  .tab[aria-selected="true"]{background:var(--card);border-color:var(--rule);border-bottom-color:var(--card);color:var(--ink)}
+  .panel[hidden]{display:none}
+
+  .guard{margin:0 0 14px;border:1px solid #e2c9c5;border-left:4px solid var(--oxblood);border-radius:4px;padding:12px 16px;background:var(--oxblood-tint)}
+  .guard .lbl{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--oxblood);font-weight:700}
+  .guard p{margin:4px 0 0;font-size:13.5px;color:var(--ink2)}
+
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 14px}
+  .tile{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:13px 14px;position:relative;overflow:hidden}
+  .tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px}
+  .tile.t-den::before{background:var(--red)} .tile.t-act::before{background:var(--amber)}
+  .tile.t-pend::before{background:var(--slate)} .tile.t-closed::before{background:var(--grey)}
+  .tile .dk{font-family:Georgia,serif;font-size:17px;font-weight:600}
+  .tile .cn{font-size:11px;color:var(--faint);margin-top:1px}
+  .tile .st{font-size:12px;margin-top:8px;font-weight:600}
+  .tile .st.den{color:var(--red)} .tile .st.act{color:var(--amber)}
+  .tile .st.pend{color:var(--slate)} .tile .st.closed{color:var(--grey)}
+  .tile .role{font-size:11.5px;color:var(--ink2);margin-top:2px}
+
+  .rail{background:#1e1b16;color:#efe9dc;border-radius:6px;padding:16px 18px;margin-bottom:26px}
+  .rail h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#c9a9a5;font-family:-apple-system,sans-serif;font-weight:700}
+  .dl{display:flex;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid #37322a}
+  .dl:last-child{border-bottom:0;padding-bottom:0}
+  .dl .date{font-variant-numeric:tabular-nums;font-weight:700;min-width:100px;font-size:13.5px}
+  .dl .d-body{flex:1}
+  .dl .d-tag{display:inline-block;font-size:10px;letter-spacing:.06em;font-weight:700;padding:1px 6px;border-radius:3px;margin-right:8px;vertical-align:1px}
+  .tag-pat{background:#3a4a2f;color:#cfe3b4} .tag-dv2{background:#4a2f3a;color:#e8bcd0}
+  .tag-cyber{background:#2f3f4a;color:#bcd6e8} .tag-all{background:#4a442f;color:#e8ddb0}
+  .dl .d-txt{font-size:13.5px} .dl .d-note{font-size:12px;color:#a49a88;margin-top:1px}
+  .dl.hot .date{color:#ff8a7a} .dl.good .date{color:#8fd6a2}
+
+  .docket{margin-bottom:30px}
+  .dhead{display:flex;align-items:baseline;gap:12px;border-bottom:1.5px solid var(--rule2);padding-bottom:7px;margin-bottom:2px}
+  .dhead h2{font-size:20px}
+  .dhead .num{font-size:12.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+  .dhead .posture{margin-left:auto;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:12px}
+  .p-open{background:var(--slate-bg);color:var(--slate)} .p-closed{background:var(--grey-bg);color:var(--grey)}
+
+  table{width:100%;border-collapse:collapse}
+  .tscroll{overflow-x:auto}
+  th{text-align:left;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:700;padding:9px 10px 6px;border-bottom:1px solid var(--rule)}
+  td{padding:10px;border-bottom:1px solid var(--rule);font-size:13.5px;vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  .c-date{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink2);width:100px}
+  .c-date.tbd{color:var(--faint);font-style:italic}
+  .c-motion{font-weight:600;color:var(--ink)}
+  .c-by{color:var(--ink2);white-space:nowrap;font-size:12.5px}
+  .c-out{color:var(--ink2);font-size:12.5px;max-width:360px}
+  .by-g{color:var(--green)} .by-r{color:var(--oxblood)}
+
+  .chip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;padding:2px 8px;border-radius:4px;white-space:nowrap}
+  .ch-den{background:var(--red-bg);color:var(--red)}
+  .ch-filed{background:var(--slate-bg);color:var(--slate)}
+  .ch-held,.ch-ready{background:var(--amber-bg);color:var(--amber)}
+  .ch-draft{background:var(--grey-bg);color:var(--grey)}
+  .ch-ruled{background:var(--green-bg);color:var(--green)}
+  .ch-heard{background:var(--slate-bg);color:var(--slate)}
+  .ch-queued{background:transparent;color:var(--grey);border:1px dashed var(--rule2)}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:11.5px;color:var(--ink2);border-top:1px solid var(--rule);margin-top:14px;padding-top:16px}
+  .legend .chip{font-size:10px}
+
+  /* Register */
+  .controls{position:sticky;top:57px;background:var(--paper);padding:10px 0;z-index:5;border-bottom:1px solid var(--rule);margin-bottom:2px}
+  .row1{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  #q{flex:1;min-width:200px;font-size:14px;padding:9px 12px;border:1px solid var(--rule2);border-radius:6px;background:var(--card);color:var(--ink);font-family:inherit}
+  #q:focus{outline:2px solid var(--oxblood);outline-offset:1px;border-color:var(--oxblood)}
+  .count{font-size:12.5px;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .filters{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+  .fbtn{font-size:12px;font-weight:600;padding:5px 11px;border-radius:14px;border:1px solid var(--rule2);background:var(--card);color:var(--ink2);cursor:pointer;font-family:inherit}
+  .fbtn:hover{border-color:var(--faint)}
+  .fbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .rtable tbody tr:hover{background:#efeadf}
+  .r-doc{max-width:540px} .r-doc .type{font-weight:600}
+  .dk-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:4px;white-space:nowrap}
+  .dk-PATERNITY{background:var(--pat-bg);color:var(--pat-fg)}
+  .dk-DV2{background:var(--dv2-bg);color:var(--dv2-fg)}
+  .dk-DV1{background:var(--dv1-bg);color:var(--dv1-fg)}
+  .dk-CYBER{background:var(--cyber-bg);color:var(--cyber-fg)}
+  .dk-CRIM{background:var(--crim-bg);color:var(--crim-fg)}
+  .rby-g{color:var(--pat-fg);font-weight:600} .rby-r{color:var(--dv2-fg);font-weight:600}
+  .rby-c{color:var(--faint)} .rby-q{color:var(--faint);font-style:italic}
+  .empty{padding:40px 10px;text-align:center;color:var(--faint)}
+
+  footer{margin-top:26px;font-size:11.5px;color:var(--faint);line-height:1.6;border-top:1px solid var(--rule);padding-top:14px}
+  @media(max-width:720px){.tiles{grid-template-columns:repeat(2,1fr)}.c-out,.r-doc{max-width:none}h1{font-size:24px}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Case command center &middot; confidential</div>
+    <h1>Navarro v. Gomez</h1>
+    <div class="sub">George Navarro v. Ruth Gomez &middot; 15th Judicial Circuit, Palm Beach County, FL &middot; four dockets + 4th DCA writ</div>
+    <div class="asof tnum">Board date 2026-07-05 &middot; 4th DCA docket verified live 7/5 &middot; trial-court state files as of 6/29&ndash;7/1 &mdash; verify Palm Beach clerk docket before relying</div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-panel="board">Status board</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="register">All filings (126)</button>
+  </div>
+
+  <!-- ============ BOARD ============ -->
+  <div class="panel" id="board">
+
+    <div class="guard" style="background:var(--green-bg);border-color:#b6ccb6;border-left-color:var(--green)">
+      <div class="lbl" style="color:var(--green)">✅ 4th DCA filing fee PAID &mdash; case 4D2026-1879</div>
+      <p>The $300 fee is paid (George, 7/5/26), curing the 6/24 pay-or-dismiss order and lifting the hold. The court can now act on the <strong>Petition for Writ of Prohibition</strong> and the <strong>emergency Motion to Stay</strong> (both docketed 6/24, not yet ruled). Next DCA action to watch: an Order to Show Cause and/or a stay ruling &mdash; an OSC auto-stays Rowe (9.100(h)). <em>Confirm the payment posted on the DCA docket.</em></p>
+    </div>
+
+    <div class="guard">
+      <div class="lbl">Standing guardrail &mdash; writ of prohibition pending</div>
+      <p>Do <strong>not</strong> file anything asking Judge Rowe to rule on the merits while the 4th DCA writ is pending. No-merits ministerial filings only. Every cited authority must be re-verified (Rule 2.515(d)(2), eff. 6/15). AI disclaimer on every court filing.</p>
+    </div>
+
+    <div class="tiles">
+      <div class="tile t-pend"><div class="dk">PATERNITY</div><div class="cn tnum">50-2025-DR-008804</div><div class="st pend">PENDING</div><div class="role">Petitioner / Father &middot; pro se</div></div>
+      <div class="tile t-act"><div class="dk">DV2</div><div class="cn tnum">50-2026-DR-001523</div><div class="st act">ACTIVE &middot; writ up</div><div class="role">Respondent &middot; pro se</div></div>
+      <div class="tile t-den"><div class="dk">CYBER</div><div class="cn tnum">50-2026-DR-003841</div><div class="st den">DENIED &middot; recon.</div><div class="role">Petitioner &middot; pro se</div></div>
+      <div class="tile t-closed"><div class="dk">DV1</div><div class="cn tnum">50-2025-DR-004247</div><div class="st closed">CLOSED</div><div class="role">Respondent &middot; both denied</div></div>
+    </div>
+
+    <div class="rail">
+      <h2>Next up &mdash; deadlines &amp; watch items</h2>
+      <div class="dl good"><div class="date">now</div><div class="d-body"><span class="d-tag tag-dv2">4th DCA</span><span class="d-txt">Writ 4D2026-1879 &mdash; fee PAID 7/5, hold lifted. Watch for OSC / stay ruling</span><div class="d-note">$300 paid (confirm it posts). An OSC auto-stays Rowe (9.100(h)) and converts the 7/13 DV2 hearing to a status conference.</div></div></div>
+      <div class="dl hot"><div class="date">Jul 9 2026</div><div class="d-body"><span class="d-tag tag-dv2">DV2</span><span class="d-txt">Ruth's 2nd RFP + interrogatory responses due (served 6/9)</span><div class="d-note">Not overdue yet. If missed: A.O. 3.202 meet-and-confer letter only &mdash; no motion to compel while writ pends.</div></div></div>
+      <div class="dl hot"><div class="date">Jul 13 2026</div><div class="d-body"><span class="d-tag tag-dv2">DV2</span><span class="d-txt">Hearing, 09:00 &mdash; Courtroom 5, Delray Beach</span><div class="d-note">Final injunction hearing IF the DCA has ruled on the writ; otherwise a status conference (Rowe, 6/29).</div></div></div>
+      <div class="dl"><div class="date">weekly</div><div class="d-body"><span class="d-tag tag-cyber">CYBER</span><span class="d-txt">Monitor docket for ruling on the 5/21 motion for reconsideration</span></div></div>
+      <div class="dl"><div class="date">Nov 16 2026</div><div class="d-body"><span class="d-tag tag-pat">PATERNITY</span><span class="d-txt">Temporary Relief hearing, 1:30pm &mdash; Ruth's D.E. 14 (temp parenting plan + child support)</span><div class="d-note">Meet ~11/6; stipulation of disputed issues ~11/11. Temp timesharing + support get SET here.</div></div></div>
+      <div class="dl"><div class="date">Feb 23-24 2027</div><div class="d-body"><span class="d-tag tag-pat">PATERNITY</span><span class="d-txt">Trial / final hearing before Judge Rowe (2 days)</span><div class="d-note">Pretrial stipulation due 1/26/27 &mdash; George's affirmative duty to prepare and file.</div></div></div>
+    </div>
+
+    <section class="docket">
+      <div class="dhead"><h2>DV2 &mdash; 2nd DV injunction</h2><span class="num tnum">50-2026-DR-001523</span><span class="posture p-open">Respondent &middot; active</span></div>
+      <div class="tscroll"><table>
+        <thead><tr><th>Filed</th><th>Motion / pleading</th><th>By</th><th>Status</th><th>Outcome / next step</th></tr></thead>
+        <tbody>
+          <tr><td class="c-date">2026-04-07</td><td class="c-motion">Petition for OSC / violation of injunction</td><td class="c-by by-r">Ruth (Vacciana)</td><td><span class="chip ch-filed">FILED</span></td><td class="c-out">Hearing TBD; George's denial filed 4/8.</td></tr>
+          <tr><td class="c-date">2026-04-08</td><td class="c-motion">Motion to dismiss injunction</td><td class="c-by by-g">George (Rudman)</td><td><span class="chip ch-heard">HEARD 5/4</span></td><td class="c-out">Ruling pending. Do NOT amend/re-notice while writ pends. Withdrawal drafted (no-merits).</td></tr>
+          <tr><td class="c-date">2026-04-27</td><td class="c-motion">Motion for continuance</td><td class="c-by by-g">George (Rudman)</td><td><span class="chip ch-filed">FILED</span></td><td class="c-out">Final hearing reset to 7/13 (order 6/1).</td></tr>
+          <tr><td class="c-date">2026-04-27</td><td class="c-motion">Motion to unseal record (SYG order, crim 004153)</td><td class="c-by by-g">George (Rudman)</td><td><span class="chip ch-filed">FILED</span></td><td class="c-out">Notice of Withdrawal drafted (ministerial) so nothing is before Rowe during the writ.</td></tr>
+          <tr><td class="c-date">2026-06-02</td><td class="c-motion">Motion to withdraw as counsel</td><td class="c-by by-r">Rudman</td><td><span class="chip ch-filed">FILED</span></td><td class="c-out">George's written consent filed 6/9. George pro se going forward.</td></tr>
+          <tr><td class="c-date">2026-06-05</td><td class="c-motion">Motion to disqualify Judge Rowe (Rule 2.330)</td><td class="c-by by-g">George (pro se)</td><td><span class="chip ch-den">DENIED 6/22</span></td><td class="c-out">DE #50 &mdash; "untimely" + Joshua. Deemed-granted moot (16 days). Cured by writ.</td></tr>
+          <tr><td class="c-date">2026-06-24</td><td class="c-motion">Petition for Writ of Prohibition &mdash; 4th DCA, case 4D2026-1879</td><td class="c-by by-g">George (pro se)</td><td><span class="chip ch-filed">FILED 6/24</span></td><td class="c-out">Reviews the disqualification denial (orig. DV2). OPEN. No OSC yet. ✅ $300 fee paid 7/5 &mdash; 6/24 pay-or-dismiss order cured, hold lifted. Signed appendix filed 6/25.</td></tr>
+          <tr><td class="c-date">2026-06-24</td><td class="c-motion">Motion to Stay + Request for Emergency Treatment &mdash; 4th DCA</td><td class="c-by by-g">George (pro se)</td><td><span class="chip ch-ready">FILED — NOT RULED</span></td><td class="c-out">Both docketed 6/24. No order on either. Court can now act since the fee is cured.</td></tr>
+          <tr><td class="c-date">2026-06-22</td><td class="c-motion">Emergency Motion to Stay &mdash; trial court (9.310(a))</td><td class="c-by by-g">George (pro se)</td><td><span class="chip ch-den">HEARING DENIED 6/23</span></td><td class="c-out">Emergency HEARING denied, not merits &mdash; relegated to ordinary course. Sets up the DCA stay.</td></tr>
+          <tr><td class="c-date">2026-06-08</td><td class="c-motion">Motion in limine &mdash; exclude SYG order</td><td class="c-by by-g">George (pro se)</td><td><span class="chip ch-held">HELD</span></td><td class="c-out">File as a pair with judicial notice, once the judge question resolves.</td></tr>
+          <tr><td class="c-date">2026-06-08</td><td class="c-motion">Motion for judicial notice &mdash; prior proceedings</td><td class="c-by by-g">George (pro se)</td><td><span class="chip ch-held">HELD</span></td><td class="c-out">Pair with limine. Needs Exhibit C (written 4247 order).</td></tr>
+          <tr><td class="c-date">2026-06-09</td><td class="c-motion">Response opp. to motion to strike DQ</td><td class="c-by by-g">George (pro se)</td><td><span class="chip ch-draft">DRAFT</span></td><td class="c-out">Contingent &mdash; file only if Vacciana moves to strike.</td></tr>
+          <tr><td class="c-date">2026-06-10</td><td class="c-motion">Affidavit in opp. to injunction + Notice of Filing</td><td class="c-by by-g">George (pro se)</td><td><span class="chip ch-draft">DRAFT</span></td><td class="c-out">Four-corners attack on the 2/17/26 affidavit. 4 facts need George's confirm before render.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="docket">
+      <div class="dhead"><h2>PATERNITY</h2><span class="num tnum">50-2025-DR-008804</span><span class="posture p-open">Petitioner / Father</span></div>
+      <div class="tscroll"><table>
+        <thead><tr><th>Filed</th><th>Motion / pleading</th><th>By</th><th>Status</th><th>Outcome / next step</th></tr></thead>
+        <tbody>
+          <tr><td class="c-date">2025-10-21</td><td class="c-motion">Motion for 20-panel hair follicle + psych eval</td><td class="c-by by-g">George</td><td><span class="chip ch-ruled">RULED 10/31</span></td><td class="c-out">Ordered on Gomez. Compliance status unknown &mdash; follow up / re-notice.</td></tr>
+          <tr><td class="c-date">2025-12-16</td><td class="c-motion">Motion for temporary relief</td><td class="c-by by-g">George</td><td><span class="chip ch-filed">FILED</span></td><td class="c-out">Pending ~200+ days.</td></tr>
+          <tr><td class="c-date">2026-01-16</td><td class="c-motion">Motion to compel (RFP&times;2 + interrogatories)</td><td class="c-by by-g">George</td><td><span class="chip ch-filed">FILED</span></td><td class="c-out">Pending ~170+ days. Ripe for Rule 12.380 sanctions escalation (queued).</td></tr>
+          <tr><td class="c-date">2026-05-22</td><td class="c-motion">Travel motion</td><td class="c-by by-g">George (Beebe)</td><td><span class="chip ch-filed">FILED</span></td><td class="c-out">Pending.</td></tr>
+          <tr><td class="c-date">2026-06-09</td><td class="c-motion">Verified urgent motion to restrict travel</td><td class="c-by by-r">Ruth (Vacciana)</td><td><span class="chip ch-filed">FILED</span></td><td class="c-out">Father's response drafted (6 cites verified).</td></tr>
+          <tr><td class="c-date">2026-06-22</td><td class="c-motion">Motion for drug testing &amp; to produce prior tox</td><td class="c-by by-r">Ruth (Vacciana)</td><td><span class="chip ch-filed">FILED</span></td><td class="c-out">George's Verified Response FILED 6/30 (# 251483353) &mdash; agrees to immediate mutual testing.</td></tr>
+          <tr><td class="c-date">2026-06-30</td><td class="c-motion">Response opp. to drug testing / produce tox</td><td class="c-by by-g">George (pro se)</td><td><span class="chip ch-filed">FILED 6/30</span></td><td class="c-out"># 251483353, 10:23 AM. Fully fact/cite verified.</td></tr>
+          <tr><td class="c-date">2026-07-01</td><td class="c-motion">Step-up parenting plan proposal (settlement)</td><td class="c-by by-g">George (pro se)</td><td><span class="chip ch-draft">DRAFT</span></td><td class="c-out">Vacciana AGREED to review. Merged draft done. NEXT: George sets bracketed numbers + confirms endpoint.</td></tr>
+          <tr><td class="c-date">&mdash;</td><td class="c-motion">&sect; 57.105 sanctions (false verified predicate)</td><td class="c-by by-g">George</td><td><span class="chip ch-queued">QUEUED</span></td><td class="c-out">21-day safe harbor, separate service. Not authorized yet.</td></tr>
+          <tr><td class="c-date">&mdash;</td><td class="c-motion">Rule 12.380 sanctions (9-month discovery default)</td><td class="c-by by-g">George</td><td><span class="chip ch-queued">QUEUED</span></td><td class="c-out">Do not start without authorization.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="docket">
+      <div class="dhead"><h2>CYBER &mdash; cyberstalking injunction</h2><span class="num tnum">50-2026-DR-003841</span><span class="posture p-open">Petitioner &middot; denied, recon. pending</span></div>
+      <div class="tscroll"><table>
+        <thead><tr><th>Filed</th><th>Motion / pleading</th><th>By</th><th>Status</th><th>Outcome / next step</th></tr></thead>
+        <tbody>
+          <tr><td class="c-date">2026-05-07</td><td class="c-motion">Petition for stalking injunction</td><td class="c-by by-g">George</td><td><span class="chip ch-den">DENIED 5/7</span></td><td class="c-out">Denied ex parte.</td></tr>
+          <tr><td class="c-date">2026-05-21</td><td class="c-motion">Motion for reconsideration + amended affidavit</td><td class="c-by by-g">George</td><td><span class="chip ch-filed">FILED</span></td><td class="c-out">Pending &mdash; monitor docket weekly.</td></tr>
+          <tr><td class="c-date">2026-05-26</td><td class="c-motion">Motion for judicial notice (cyberstalking)</td><td class="c-by by-g">George</td><td><span class="chip ch-draft">DRAFT</span></td><td class="c-out">In stalking-notes/drafts/.</td></tr>
+          <tr><td class="c-date">2026-05-30</td><td class="c-motion">Motion to coordinate related cases / single final hearing</td><td class="c-by by-g">George</td><td><span class="chip ch-draft">DRAFT</span></td><td class="c-out">In stalking-notes/drafts/.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="docket">
+      <div class="dhead"><h2>DV1 &mdash; 1st DV injunction</h2><span class="num tnum">50-2025-DR-004247</span><span class="posture p-closed">Closed</span></div>
+      <div class="tscroll"><table>
+        <thead><tr><th>Filed</th><th>Motion / pleading</th><th>By</th><th>Status</th><th>Outcome</th></tr></thead>
+        <tbody>
+          <tr><td class="c-date">2025</td><td class="c-motion">Competing petitions for injunction</td><td class="c-by">Both</td><td><span class="chip ch-den">BOTH DENIED</span></td><td class="c-out">Ruled 10/21/25 (Delgado). Gomez found aggressor; neither party in fear, on the record (Tr. 211-213).</td></tr>
+          <tr><td class="c-date">2025-11-10</td><td class="c-motion">Motion to disqualify Judge Delgado</td><td class="c-by by-r">Ruth</td><td><span class="chip ch-ruled">RULED</span></td><td class="c-out">Order of recusal. Pull motion + order &mdash; reason not in vault.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <div class="legend">
+      <span><span class="chip ch-filed">FILED</span> on docket</span>
+      <span><span class="chip ch-heard">HEARD</span> argued, ruling pending</span>
+      <span><span class="chip ch-ruled">RULED</span> decided</span>
+      <span><span class="chip ch-den">DENIED</span> lost / adverse</span>
+      <span><span class="chip ch-held">HELD</span> ready, awaiting trigger</span>
+      <span><span class="chip ch-draft">DRAFT</span> not filed</span>
+      <span><span class="chip ch-queued">QUEUED</span> needs authorization</span>
+    </div>
+  </div>
+
+  <!-- ============ REGISTER ============ -->
+  <div class="panel" id="register" hidden>
+    <div class="controls">
+      <div class="row1">
+        <input id="q" type="search" placeholder="Search filings — subpoena, disqualify, affidavit, Wells Fargo…" aria-label="Search filings">
+        <span class="count" id="count"></span>
+      </div>
+      <div class="filters" id="filters">
+        <button class="fbtn" data-dk="ALL" aria-pressed="true">All</button>
+        <button class="fbtn" data-dk="PATERNITY" aria-pressed="false">Paternity</button>
+        <button class="fbtn" data-dk="DV2" aria-pressed="false">DV2</button>
+        <button class="fbtn" data-dk="DV1" aria-pressed="false">DV1</button>
+        <button class="fbtn" data-dk="CYBER" aria-pressed="false">Cyber</button>
+      </div>
+    </div>
+    <div class="tscroll"><table class="rtable">
+      <thead><tr><th>Date filed</th><th>Docket</th><th>Document</th><th>By</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div class="empty" id="empty" hidden>No filings match.</div>
+  </div>
+
+  <footer>
+    Sources: internal <strong>_MOTION_PORTFOLIO.md</strong>, <strong>_MASTER_DEADLINE_CALENDAR.md</strong>, <strong>pleadings-register.md</strong> (Cowork-Cases &rarr; Navarro-v-Gomez-2026), plus a live 4th DCA docket pull (ACIS, 2026-07-05). Trial-court state files were last updated 6/29&ndash;7/1; the Palm Beach clerk docket is registration/CAPTCHA-gated and was not pulled &mdash; confirm post-6/29 trial-court entries there. Register last built ~6/9 (does not include later filings, which appear on the status board). Confidential work product. Not legal advice.
+  </footer>
+</div>
+
+<script>
+// Tabs
+document.querySelector('.tabs').addEventListener('click', e=>{
+  const t = e.target.closest('.tab'); if(!t) return;
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected', x===t));
+  document.querySelectorAll('.panel').forEach(p=>p.hidden = p.id!==t.dataset.panel);
+});
+
+// Register data — [date, docket, type, description, by]  by: G/R/C/?
+const DATA = [
+ ["2026-06-09","PATERNITY","Motion","Mother's Verified Urgent Motion to Restrict Father from Leaving Florida (# 249921973)","R"],
+ ["2026-04-27","DV2","Motion","Respondent's Motion for Continuance (# 246919750)","G"],
+ ["2026-04-27","DV2","Motion","Respondent's Amended Motion to Unseal Court Record — targets sealed crim 2025MM004153AXX (# 246896194)","G"],
+ ["2026-04-24","DV2","RFP","Respondent's Request for Production to Petitioner, Rule 12.350 (# 246777549)","G"],
+ ["2026-04-22","DV2","RFP","Petitioner's Request for Production to Respondent, Rule 12.350 (# 246559719)","R"],
+ ["2026-04-13","PATERNITY","Notice","Notice of Compliance Rule 12.351 — JPMorgan","G"],
+ ["2026-04-08","DV2","Response","Petitioner's Motion to Strike / Response in Opp. to Motion to Dismiss (# 245577014)","R"],
+ ["2026-04-08","DV2","Motion","Respondent's Motion to Dismiss Petition for Injunction (# 245538326)","G"],
+ ["2026-04-08","DV2","Denial","Respondent's Denial to Petition for Order to Show Cause (# 245538130)","G"],
+ ["2026-04-07","DV2","Petition","Petition by Affidavit for OSC — Violation of Injunction (# 245435658)","R"],
+ ["2026-02-23","PATERNITY","Notice","Return of Service — Unserved, Xpress Guards","G"],
+ ["2026-02-17","PATERNITY","Report","Mediation Report","C"],
+ ["2026-02-17","PATERNITY","Notice","Request for Copies","R"],
+ ["2026-02-17","DV2","Affidavit","Ruth Gomez DV2 'fear' Affidavit (signed 2/17, filed 2/20; annotated by George)","R"],
+ ["2026-02-13","PATERNITY","Return of Service","ROS — PayPal / Venmo","G"],
+ ["2026-02-13","PATERNITY","Return of Service","ROS — TD Bank","G"],
+ ["2026-02-13","PATERNITY","Return of Service","ROS — Midland Life","G"],
+ ["2026-02-13","PATERNITY","Return of Authority","ROA — JPMorgan Chase","G"],
+ ["2026-02-13","PATERNITY","Return of Service","ROS — Wells Fargo","G"],
+ ["2026-02-11","PATERNITY","Subpoena","Issued Subpoena — National Life Insurance","G"],
+ ["2026-02-11","PATERNITY","Subpoena","Issued Subpoena — TD Bank","G"],
+ ["2026-02-11","PATERNITY","Subpoena","Issued Subpoena — JPMorgan Chase","G"],
+ ["2026-02-11","PATERNITY","Subpoena","Issued Subpoena — Xpress Guards","G"],
+ ["2026-02-11","PATERNITY","Subpoena","Issued Subpoena — Wells Fargo","G"],
+ ["2026-02-11","PATERNITY","Subpoena","Issued Subpoena — PayPal / Venmo","G"],
+ ["2026-01-28","PATERNITY","Notice","Proposed Subpoena — Xpress Guards","G"],
+ ["2026-01-28","PATERNITY","Notice","Proposed Subpoena — JPMorgan Chase","G"],
+ ["2026-01-28","PATERNITY","RFP","Third Request for Production","G"],
+ ["2026-01-28","PATERNITY","Notice","Proposed Subpoena — Wells Fargo","G"],
+ ["2026-01-28","PATERNITY","Notice","Proposed Subpoena — Midland Life","G"],
+ ["2026-01-28","PATERNITY","Notice","Proposed Subpoena — PayPal / Venmo","G"],
+ ["2026-01-28","PATERNITY","Notice","Proposed Subpoena — TD Bank","G"],
+ ["2026-01-27","PATERNITY","Notice","Notice of Unavailability — Teresa Williams","R"],
+ ["2026-01-23","PATERNITY","Memo","Clerk Rejection Memo","C"],
+ ["2026-01-20","PATERNITY","Motion","Motion to Extend Time — Discovery Response","R"],
+ ["2026-01-16","PATERNITY","Motion","Motion to Compel Discovery Compliance","G"],
+ ["2026-01-16","PATERNITY","Motion","Ex Parte Motion to Compel Discovery","G"],
+ ["2025-12-19","PATERNITY","Answer","Answer to Counterpetition","G"],
+ ["2025-12-16","PATERNITY","Motion","Motion for Temporary Relief","G"],
+ ["2025-12-16","PATERNITY","RFP","Second Request for Production","G"],
+ ["2025-12-08","PATERNITY","Affidavit","Financial Affidavit","R"],
+ ["2025-12-08","PATERNITY","Motion","Motion to Extend Time — Mandatory Disclosure","G"],
+ ["2025-12-08","PATERNITY","Notice","Notice of Mediation Conference","G"],
+ ["2025-12-05","PATERNITY","Notice","Notice of Service — Interrogatories","G"],
+ ["2025-12-05","PATERNITY","RFP","First Request for Production","G"],
+ ["2025-12-01","PATERNITY","Motion","Motion for Judicial Default","G"],
+ ["2025-12-01","PATERNITY","Answer","Answer + Counterpetition for Paternity","R"],
+ ["2025-11-24","PATERNITY","Request","Request for Examination — Hair Follicle","G"],
+ ["2025-11-21","PATERNITY","Affidavit","Affidavit of Non-Military Service","G"],
+ ["2025-11-21","PATERNITY","Motion","Motion for Clerk Default","G"],
+ ["2025-11-19","PATERNITY","Order","Order Adjudicating Paternity","C"],
+ ["2025-11-12","PATERNITY","Notice","Notice of Reassignment — Judge Martz","C"],
+ ["2025-11-11","DV1","Motion","Urgent Motion for Temporary Relief","R"],
+ ["2025-11-11","PATERNITY","Motion","Motion for Temporary Relief","R"],
+ ["2025-11-10","PATERNITY","Motion","Motion to Disqualify Judge Delgado","R"],
+ ["2025-11-10","PATERNITY","Order","Order of Recusal — Judge Delgado","C"],
+ ["2025-10-31","PATERNITY","Motion","Motion for 20-Panel Hair Follicle + Psych Eval","G"],
+ ["2025-10-30","PATERNITY","Return of Service","Summons Served — Ruth","G"],
+ ["2025-10-28","PATERNITY","Affidavit","UCCJEA Affidavit","G"],
+ ["2025-10-27","PATERNITY","Form","Date of Birth Form","G"],
+ ["2025-10-22","PATERNITY","Summons","Summons Issued — Ruth Gomez","C"],
+ ["2025-10-21","DV1","Order","Order of Dismissal of Temp Injunction (certified) — DV1 denied","C"],
+ ["2025-10-21","PATERNITY","Cover Sheet","Family Court Cover Sheet","G"],
+ ["2025-10-21","PATERNITY","Notice","Notice of Related Cases","G"],
+ ["2025-10-21","PATERNITY","Notice","Notice of Appearance — Beebe","G"],
+ ["2025-10-21","PATERNITY","Summons","Summons to Be Served","G"],
+ ["2025-10-21","PATERNITY","Petition","Petition to Determine Paternity","G"],
+ ["2025-10-15","DV1","Order","Order Extending Injunction for Protection Against DV","C"],
+ ["2025-10-09","DV1","Exhibit List","Exhibit List","R"],
+ ["2025-10-08","DV1","Exhibit List","Final Exhibit List","G"],
+ ["2025-10-08","DV1","Exhibit List","Exhibit List (copy 2)","R"],
+ ["2025-10-08","DV1","Exhibit List","Exhibit List","R"],
+ ["2025-10-04","DV1","Return of Service","ROS — Subpoena Served, FL DCF","C"],
+ ["2025-10-03","DV1","Witness List","Final Witness List","G"],
+ ["2025-10-03","DV1","Return of Service","ROS — Subpoena Served, DS M. Johnson","G"],
+ ["2025-10-01","DV1","Subpoena","Subpoena for Hearing — Toby Center","C"],
+ ["2025-09-29","DV1","Request","Request for Judicial Notice","G"],
+ ["2025-09-29","DV1","Response","Navarro Verified Response to Urgent Motion","G"],
+ ["2025-09-29","DV1","Witness List","Third Amended Witness & Exhibit List","G"],
+ ["2025-09-29","DV1","Response","Navarro Verified Response to Urgent Motion (DRAFT)","G"],
+ ["2025-09-26","DV1","Deposition","Deposition of Ruth Gomez (69 pp)","C"],
+ ["2025-09-26","DV1","Deposition","Deposition of George Navarro","C"],
+ ["2025-09-22","DV1","Deposition","Notice of Taking Deposition of Mom","C"],
+ ["2025-09-18","DV1","Return of Service","ROS — Subpoena Served, Eyser Santos","G"],
+ ["2025-09-18","DV1","Deposition","Notice of Taking Recorded Zoom Deposition","R"],
+ ["2025-09-15","DV1","Subpoena","Subpoena for Hearing — Toby Center","C"],
+ ["2025-09-03","DV1","Order","Order Setting Hearing on Amended Motion to Continue FH","C"],
+ ["2025-09-03","DV1","Response","Objection to Motion for Expert Witness via Zoom","R"],
+ ["2025-09-03","DV1","Order","Order Extending Injunction for Protection Against DV","C"],
+ ["2025-09-03","DV1","Order","Order Granting Motion to Allow Expert Dental Witness via Zoom","C"],
+ ["2025-09-02","DV1","Exhibit List","Respondent's Exhibit List","C"],
+ ["2025-09-02","DV1","Exhibit List","Exhibit List","C"],
+ ["2025-09-02","DV1","Exhibit List","Exhibit List (copy 2)","C"],
+ ["2025-09-02","DV1","Notice","Notice of Intent to Rely on Custodian Affidavit","R"],
+ ["2025-09-02","DV1","Affidavit","Intent to Rely on Custodian Affidavit","R"],
+ ["2025-08-27","DV1","Exhibit List","Second Amended Respondent's Witness & Exhibit List","G"],
+ ["2025-08-27","DV1","Response","Response to Motion for Continuance","R"],
+ ["2025-08-26","DV1","Notice","Amended Notice to Continue Final Hearing","C"],
+ ["2025-08-26","DV1","Order","Order — Urgent Motion to Terminate Supervised Timesharing","C"],
+ ["2025-08-26","DV1","Return of Service","ROS — Subpoena Served, DS Eyser Santos","G"],
+ ["2025-08-26","DV1","Return of Service","Return of Non-Service, DS M. Johnson","G"],
+ ["2025-08-25","DV1","Order","Order Extending Injunction for Protection Against DV","C"],
+ ["2025-08-25","DV1","Order","Order Extending Injunction for Protection Against DV (copy)","C"],
+ ["2025-08-25","DV1","Order","Certified Copy — Order Extending Injunction","C"],
+ ["2025-08-22","DV1","Reassignment","Division Reassignment","C"],
+ ["2025-08-20","DV1","Notice","Notice of Disclosure — 25DR4247","G"],
+ ["2025-08-18","DV1","Motion","Motion to Allow Petitioner's Expert Witness via Zoom","G"],
+ ["2025-08-18","DV1","Exhibit List","Amended Witness & Exhibit List","G"],
+ ["2025-08-16","DV1","Motion","Motion for Continuance of Hearing","R"],
+ ["2025-08-15","DV1","Notice","Notice of Disclosure — Cert. Ct. Doc, Coello v. Navarro","C"],
+ ["2025-08-15","DV1","Notice","Disclosure — Ruth Gomez post on Colo-Colo Soccer Academy USA page","R"],
+ ["2025-08-13","CRIM","Transcript","Motion Hearing — State of FL v. Gomez (SYG-related)","C"],
+ ["2025-08-12","DV1","Exhibit List","Witness & Exhibit List","G"],
+ ["2025-07-31","CRIM","Transcript","Motion Hearing — State v. Gomez, excerpt: testimony of George Navarro","C"],
+ ["2025-07-30","DV1","Return of Service","ROS — Subpoena Served, Eyers Santos","C"],
+ ["2025-07-30","DV1","Return of Service","ROS — Subpoena Unserved, M. Johnson","C"],
+ ["2025-07-07","DV1","Order","3rd Order Extending Injunction for Protection Against DV","C"],
+ ["2025-06-17","DV1","Order","Supervised Visitation Order","C"],
+ ["2025-06-13","DV1","Notice","Notice of Intent to Rely Upon Business Records Certification","G"],
+ ["2025-06-04","DV1","Petition","Petition for Protection Against Domestic Violence","R"],
+ ["2025-06-03","DV1","Return of Service","ROS — DS M. Johnson (1)","C"],
+ ["2025-06-03","DV1","Return of Service","ROS — DS M. Johnson (2)","C"],
+ ["2025-05-29","DV1","Notice","Notice of Appearance & E-Mail Designation","G"],
+ ["2025-02-13","PATERNITY","Return of Service","ROS — Wells Fargo","G"],
+ ["2025-01-09","PATERNITY","Notice","Notice of Appearance, Co-Counsel Vacciana","R"],
+ ["2024-10-13","DV1","Deposition","Deposition of Dr. Pomar","C"],
+ ["2024-08-12","DV1","Subpoena","Subpoena for Hearing 8/27/25 — Toby Center","G"],
+];
+
+const rowsEl=document.getElementById('rows'), emptyEl=document.getElementById('empty'),
+  countEl=document.getElementById('count'), qEl=document.getElementById('q');
+const byLabel={G:"George",R:"Ruth",C:"Court","?":"—"};
+const byClass={G:"rby-g",R:"rby-r",C:"rby-c","?":"rby-q"};
+let activeDk="ALL";
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+function render(){
+  const q=qEl.value.trim().toLowerCase(); const out=[]; let shown=0;
+  for(const [date,dk,type,desc,by] of DATA){
+    if(activeDk!=="ALL"&&dk!==activeDk) continue;
+    if(q){const hay=(date+" "+dk+" "+type+" "+desc+" "+(byLabel[by]||"")).toLowerCase(); if(!hay.includes(q)) continue;}
+    shown++;
+    out.push(`<tr><td class="c-date">${date}</td><td><span class="dk-tag dk-${dk}">${dk}</span></td>`+
+      `<td class="r-doc"><span class="type">${esc(type)}.</span> ${esc(desc)}</td>`+
+      `<td class="c-by ${byClass[by]||'rby-q'}">${byLabel[by]||"—"}</td></tr>`);
+  }
+  rowsEl.innerHTML=out.join(""); emptyEl.hidden=shown>0; countEl.textContent=shown+" of "+DATA.length+" shown";
+}
+qEl.addEventListener('input',render);
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('.fbtn'); if(!b) return; activeDk=b.dataset.dk;
+  document.querySelectorAll('.fbtn').forEach(x=>x.setAttribute('aria-pressed',x===b)); render();
+});
+render();
+</script>
